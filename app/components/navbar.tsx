@@ -89,7 +89,7 @@ const Navbar = () => {
     <>
       {/* ─── Desktop Floating Capsule Bar (switches at 1024px) ─── */}
       <header
-        className={`hidden lg:flex sticky top-3.5 z-50 items-center justify-between w-full px-5 py-2.5 rounded-full transition-all duration-300 border border-neutral-200/80 dark:border-white/10 bg-background/80 dark:bg-neutral-950/75 backdrop-blur-xl shadow-[0_4px_24px_-2px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)] ${
+        className={`hidden lg:flex sticky top-3.5 z-50 items-center justify-between w-full px-5 py-2.5 rounded-full transition-all duration-300 border border-neutral-200/90 dark:border-white/10 bg-white/85 dark:bg-neutral-950/75 backdrop-blur-xl shadow-[0_4px_24px_-2px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)] ${
           scrolled ? 'shadow-md dark:shadow-neutral-950/80' : ''
         } ${visible ? 'translate-y-0 opacity-100' : '-translate-y-24 opacity-0'}`}
       >
@@ -104,7 +104,7 @@ const Navbar = () => {
         {/* Center Navigation Track */}
         <nav
           aria-label="Main navigation"
-          className="flex items-center gap-0.5 bg-neutral-200/50 dark:bg-white/[0.05] p-1 rounded-full border border-neutral-300/40 dark:border-white/[0.07] backdrop-blur-md"
+          className="flex items-center gap-0.5 bg-neutral-100/90 dark:bg-white/[0.05] p-1 rounded-full border border-neutral-200/80 dark:border-white/[0.07] backdrop-blur-md"
         >
           {navItems.map((item) => {
             const active = isActive(item.href);
@@ -115,14 +115,14 @@ const Navbar = () => {
                 aria-current={active ? 'page' : undefined}
                 className={`relative px-2.5 xl:px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 ${
                   active
-                    ? 'text-neutral-950 dark:text-neutral-950'
+                    ? 'text-white dark:text-neutral-950'
                     : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="desktopActiveTab"
-                    className="absolute inset-0 bg-white dark:bg-white rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_12px_rgba(255,255,255,0.25)]"
+                    className="absolute inset-0 bg-neutral-950 dark:bg-white rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.16)] dark:shadow-[0_2px_12px_rgba(255,255,255,0.25)]"
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                   />
                 )}
@@ -204,7 +204,7 @@ const Navbar = () => {
 
       {/* ─── Mobile Floating Top Bar ─── */}
       <header
-        className={`lg:hidden sticky top-3 z-50 flex items-center justify-between w-full px-4 py-2 rounded-full border border-neutral-200/80 dark:border-white/10 bg-background/85 dark:bg-neutral-950/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] transition-all duration-300 ${
+        className={`lg:hidden sticky top-3 z-50 flex items-center justify-between w-full px-4 py-2 rounded-full border border-neutral-200/90 dark:border-white/10 bg-white/85 dark:bg-neutral-950/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] transition-all duration-300 ${
           visible ? 'translate-y-0 opacity-100' : '-translate-y-24 opacity-0'
         }`}
       >

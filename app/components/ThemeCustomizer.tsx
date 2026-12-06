@@ -106,7 +106,13 @@ function ColorSwatches({
             }`}
             style={{ backgroundColor: option.color }}
           >
-            {active && <Check className="size-3.5 sm:size-4 text-white drop-shadow" />}
+            {active && (
+              <Check
+                className={`size-3.5 sm:size-4 drop-shadow ${
+                  option.id === "zinc" ? "text-white dark:text-neutral-950" : "text-white"
+                }`}
+              />
+            )}
           </button>
         );
       })}
