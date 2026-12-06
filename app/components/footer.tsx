@@ -117,7 +117,7 @@ export default function Footer() {
               href="/"
               className="inline-block hover:opacity-85 transition-opacity"
             >
-              <Logo className="w-auto h-14 sm:h-20 lg:h-25" />
+              <Logo className="w-auto h-14 sm:h-20 lg:h-25" variant="footer" />
             </Link>
 
             <p className="text-sm sm:text-base max-w-md leading-relaxed text-muted-foreground font-normal">

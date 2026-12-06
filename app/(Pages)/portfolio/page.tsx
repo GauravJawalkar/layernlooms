@@ -228,7 +228,7 @@ export default function PortfolioPage() {
                 The work, in focus
               </div>
               <h2 className="text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
-                Selected projects
+                Selected work
               </h2>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">
                 A closer look at the products, platforms, and experiences we&apos;ve helped shape.
