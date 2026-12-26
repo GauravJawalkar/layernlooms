@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUp,
+  ArrowUpRight,
   BookOpen,
   Briefcase,
   DollarSign,
@@ -82,8 +83,11 @@ const Navbar = () => {
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [menuOpen]);
 
+  const normalizedPathname =
+    (pathname || '/').length > 1 ? (pathname || '/').replace(/\/+$/, '') : pathname || '/';
+
   const isActive = (href: string) =>
-    pathname === href || (href !== '/' && pathname.startsWith(href));
+    normalizedPathname === href || (href !== '/' && normalizedPathname.startsWith(href));
 
   return (
     <>
@@ -278,73 +282,93 @@ const Navbar = () => {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            initial={{ clipPath: 'polygon(0 0, 100% 0, 100% 0, 0 0)' }}
-            animate={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' }}
-            exit={{ clipPath: 'polygon(0 0, 100% 0, 100% 0, 0 0)' }}
-            transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-background text-foreground lg:hidden"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-background/95 backdrop-blur-2xl text-foreground lg:hidden"
           >
-            <div className="mx-auto flex min-h-[100svh] w-full max-w-5xl flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10">
-              <div className="flex items-center justify-between gap-3 border-b border-border pb-4 sm:pb-5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+            >
+              <div className="absolute -right-24 -top-24 size-72 rounded-full bg-accent-current/12 blur-[90px]" />
+              <div className="absolute -bottom-24 -left-24 size-72 rounded-full bg-accent-current/8 blur-[90px]" />
+            </div>
+
+            <div className="mx-auto flex min-h-[100svh] w-full max-w-2xl flex-col justify-between px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
+              {/* Top Bar */}
+              <div className="flex items-center justify-between gap-3 rounded-full border border-border/80 bg-card/80 px-4 py-2 backdrop-blur-xl">
                 <Link
                   href="/"
                   onClick={() => setMenuOpen(false)}
                   aria-label="LayerNLooms home"
                 >
-                  <Logo className="w-auto h-10 sm:h-11" />
+                  <Logo className="w-auto h-9 sm:h-10" />
                 </Link>
                 <div className="flex items-center gap-2">
                   <ThemeToggle variant="toggle" />
-                  <Link
-                    href="/contact"
-                    onClick={() => setMenuOpen(false)}
-                    className="hidden h-10 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-85 sm:inline-flex"
-                  >
-                    Get in touch
-                  </Link>
                   <button
                     type="button"
                     onClick={() => setMenuOpen(false)}
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-foreground transition-transform active:scale-95 hover:bg-secondary"
                     aria-label="Close menu"
                   >
-                    <span>Close</span>
                     <X className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              <nav
-                aria-label="Main mobile navigation"
-                className="my-auto py-8 sm:py-12"
-              >
-                <ol className="space-y-0.5">
+              {/* Bento Grid Navigation */}
+              <nav aria-label="Main mobile navigation" className="my-6">
+                <p className="mb-3 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  Explore LayerNLooms
+                </p>
+                <ol className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   {navItems.map(({ name, icon: Icon, href }, index) => {
                     const active = isActive(href);
                     return (
                       <motion.li
                         key={name}
-                        initial={{ opacity: 0, y: 18 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1 + index * 0.04, duration: 0.3 }}
+                        transition={{ delay: 0.04 + index * 0.03, duration: 0.25 }}
                       >
                         <Link
                           href={href}
                           onClick={() => setMenuOpen(false)}
                           aria-current={active ? 'page' : undefined}
-                          className={`group flex min-h-[58px] items-center gap-3 border-b border-border py-2 transition-colors sm:min-h-[68px] ${
+                          className={`group relative flex h-full flex-col justify-between gap-4 rounded-2xl border p-4 transition-all duration-200 ${
                             active
-                              ? 'text-foreground'
-                              : 'text-muted-foreground hover:text-foreground'
+                              ? 'border-accent-current/50 bg-accent-current/10 text-foreground shadow-sm'
+                              : 'border-border/80 bg-card/70 text-foreground/85 hover:border-accent-current/35 hover:bg-card'
                           }`}
                         >
-                          <span className="w-7 font-mono text-xs tabular-nums text-muted-foreground">
-                            {String(index).padStart(2, '0')}
-                          </span>
-                          <span className="flex-1 text-2xl font-semibold uppercase tracking-tight sm:text-4xl">
-                            {name}
-                          </span>
-                          <Icon className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                          <div className="flex items-center justify-between">
+                            <span
+                              className={`grid size-9 place-items-center rounded-xl border transition-colors ${
+                                active
+                                  ? 'border-accent-current/30 bg-accent-current text-accent-current-foreground'
+                                  : 'border-border/70 bg-background/80 text-muted-foreground group-hover:text-accent-current'
+                              }`}
+                            >
+                              <Icon className="h-4 w-4" />
+                            </span>
+                            <span className="font-mono text-[10px] tabular-nums text-muted-foreground/70">
+                              {String(index + 1).padStart(2, '0')}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-semibold tracking-tight sm:text-base">
+                              {name}
+                            </span>
+                            <ArrowUpRight
+                              className={`h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                                active ? 'text-accent-current' : 'text-muted-foreground/60'
+                              }`}
+                            />
+                          </div>
                         </Link>
                       </motion.li>
                     );
@@ -352,16 +376,19 @@ const Navbar = () => {
                 </ol>
               </nav>
 
-              <div className="flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">
-                <span>Thoughtful digital experiences.</span>
+              {/* Bottom Action Footer */}
+              <div className="space-y-3 border-t border-border/70 pt-4 pr-12">
                 <Link
                   href="/contact"
                   onClick={() => setMenuOpen(false)}
-                  className="font-semibold text-foreground sm:hidden"
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-sm font-bold text-background transition-transform active:scale-[0.98]"
                 >
-                  Get in touch{' '}
-                  <ArrowUp className="ml-1 inline h-3 w-3 rotate-45" />
+                  Start a Project
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
+                <p className="text-center text-[11px] text-muted-foreground">
+                  Custom Software · Web · Mobile · AI
+                </p>
               </div>
             </div>
           </motion.div>
