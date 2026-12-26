@@ -25,18 +25,17 @@ export const dynamic = "force-static";
 const STATIC_CONTENT_DATE = new Date("2026-04-10T00:00:00.000Z");
 
 const staticRoutes: MetadataRoute.Sitemap = [
-  { url: site.url, lastModified: STATIC_CONTENT_DATE, changeFrequency: "weekly", priority: 1.0 },
-  { url: `${site.url}/services`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "weekly", priority: 0.9 },
-  { url: `${site.url}/about`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
-  { url: `${site.url}/portfolio`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "weekly", priority: 0.8 },
-  { url: `${site.url}/blog`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "weekly", priority: 0.8 },
-  { url: `${site.url}/pricing`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.7 },
-  { url: `${site.url}/partner`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
-  { url: `${site.url}/careers`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.7 },
-  { url: `${site.url}/contact`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.7 },
-  { url: `${site.url}/partner-terms`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "yearly", priority: 0.4 },
-  { url: `${site.url}/terms`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "yearly", priority: 0.3 },
-  { url: `${site.url}/privacy`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "yearly", priority: 0.3 },
+  { url: `${site.url}/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "weekly", priority: 1.0 },
+  { url: `${site.url}/services/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "weekly", priority: 0.9 },
+  { url: `${site.url}/about/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { url: `${site.url}/portfolio/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "weekly", priority: 0.8 },
+  { url: `${site.url}/blog/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "weekly", priority: 0.8 },
+  { url: `${site.url}/pricing/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${site.url}/partner/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { url: `${site.url}/contact/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${site.url}/partner-terms/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "yearly", priority: 0.4 },
+  { url: `${site.url}/terms/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "yearly", priority: 0.3 },
+  { url: `${site.url}/privacy/`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "yearly", priority: 0.3 },
 ];
 
 function toEntry(
@@ -45,8 +44,9 @@ function toEntry(
   changeFrequency: "weekly" | "monthly" = "monthly",
   priority = 0.7
 ): MetadataRoute.Sitemap[number] {
+  const normalized = path.endsWith("/") ? path : `${path}/`;
   return {
-    url: `${site.url}${path}`,
+    url: `${site.url}${normalized}`,
     lastModified: lastModified || STATIC_CONTENT_DATE,
     changeFrequency,
     priority,
@@ -62,7 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes,
     ...getAllServiceSlugs().map((service) => ({
-      url: `${site.url}/services/${service.slug}`,
+      url: `${site.url}/services/${service.slug}/`,
       lastModified: STATIC_CONTENT_DATE,
       changeFrequency: "weekly" as const,
       priority: 0.9,

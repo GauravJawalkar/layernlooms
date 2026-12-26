@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = `${post.title} | LayerNLooms Tech Blog`;
   const description = pickMetaDescription(undefined, post.excerpt);
-  const url = `${site.url}/blog/${post.slug}`;
+  const url = `${site.url}/blog/${post.slug}/`;
   const coverImage = getBlogSocialImage(post.slug, post.image);
   const image = coverImage.startsWith("http")
     ? coverImage

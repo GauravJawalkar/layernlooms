@@ -90,7 +90,7 @@ export default function HeroSection() {
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 xl:col-span-7"
           >
-            <h1 className="text-[2.35rem] sm:text-7xl md:text-4xl lg:text-[7rem] font-bold tracking-[-0.045em] leading-[0.94] sm:leading-[0.89] text-white">
+            <h1 className="text-[2.35rem] sm:text-6xl md:text-6xl lg:text-[7rem] font-bold tracking-[-0.045em] leading-[0.94] sm:leading-[0.89] text-white">
               {/* Line 1: Build Digital */}
               <span className="block">
                 Build Digital

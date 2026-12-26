@@ -37,8 +37,8 @@ function toFallbackPosts(): AdminBlogPost[] {
 
 export default function BlogPage() {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [posts, setPosts] = useState<AdminBlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [posts, setPosts] = useState<AdminBlogPost[]>(() => toFallbackPosts());
+  const [loading, setLoading] = useState(false);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {

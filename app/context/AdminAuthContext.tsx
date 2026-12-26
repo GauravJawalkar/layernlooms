@@ -21,7 +21,7 @@ const AdminAuthContext = createContext<AdminAuthContextType>({
 
 export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AdminUser | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(auth));
 
   const fetchRole = useCallback(async (uid: string): Promise<AdminUser | null> => {
     for (let i = 0; i < 5; i++) {
@@ -35,10 +35,7 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!auth) {
-      setLoading(false);
-      return;
-    }
+    if (!auth) return;
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
         const roleData = await fetchRole(firebaseUser.uid);

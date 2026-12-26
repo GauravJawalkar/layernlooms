@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "The terms governing use of layernlooms.com and the software development services provided by LayerNLooms.",
   alternates: {
-    canonical: `${site.url}/terms`,
+    canonical: `${site.url}/terms/`,
   },
   robots: {
     index: true,
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "article",
-    url: `${site.url}/terms`,
+    url: `${site.url}/terms/`,
     title: "Terms & Conditions | LayerNLooms",
     description:
       "The terms governing use of layernlooms.com and the software development services provided by LayerNLooms.",

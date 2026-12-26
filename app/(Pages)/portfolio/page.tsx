@@ -14,16 +14,23 @@ import { getAllProjectsFromDb, type AdminProject } from "../../lib/admin/portfol
 import { projects as fallbackProjects } from "@/app/data/portfolio";
 import JsonLd, { getBreadcrumbSchema } from "@/app/components/JsonLd";
 
+function toFallbackProjects(): AdminProject[] {
+  return fallbackProjects.map((project, index) => ({
+    id: `static-${index}`,
+    ...project,
+    visible: true,
+  }));
+}
+
 export default function PortfolioPage() {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [projects, setProjects] = useState<AdminProject[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [projects, setProjects] = useState<AdminProject[]>(() => toFallbackProjects());
+  const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState("");
   const projectsRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
   const fetchProjects = async () => {
-    setLoading(true);
     setLoadError("");
     try {
       const data = await getAllProjectsFromDb();
@@ -31,24 +38,12 @@ export default function PortfolioPage() {
       if (visible.length > 0) {
         setProjects(visible);
       } else {
-        setProjects(
-          fallbackProjects.map((project, index) => ({
-            id: `static-${index}`,
-            ...project,
-            visible: true,
-          }))
-        );
+        setProjects(toFallbackProjects());
       }
     } catch (err: unknown) {
       console.warn("Falling back to static projects dataset:", err);
       if (fallbackProjects.length > 0) {
-        setProjects(
-          fallbackProjects.map((project, index) => ({
-            id: `static-${index}`,
-            ...project,
-            visible: true,
-          }))
-        );
+        setProjects(toFallbackProjects());
       } else {
         setLoadError("Failed to load portfolio items. Please try again.");
       }

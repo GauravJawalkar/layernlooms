@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     "contact web development team",
   ],
   alternates: {
-    canonical: "https://layernlooms.com/contact",
+    canonical: "https://layernlooms.com/contact/",
   },
   openGraph: {
     type: "website",
-    url: "https://layernlooms.com/contact",
+    url: "https://layernlooms.com/contact/",
     title: "Contact LayerNLooms",
     description:
       "Have a vision? We have the engineering expertise to bring it to life. Reach out today for a consultation or quote.",

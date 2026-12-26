@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     project.longDescription,
     project.result
   );
-  const url = `${site.url}/portfolio/${project.slug}`;
+  const url = `${site.url}/portfolio/${project.slug}/`;
   const image = project.image?.startsWith("http")
     ? project.image
     : `${site.url}${project.image || "/og-image.png"}`;

@@ -7,7 +7,7 @@ import { site } from "@/app/lib/site";
 import { getServiceContent } from "@/app/data/service-content";
 import { getServiceBySlug, getAllServiceSlugs } from "@/app/data/services";
 
-export const revalidate = 3600;
+export const dynamic = "force-static";
 
 type Faq = { question: string; answer: string };
 
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = `${service.title} | LayerNLooms Custom Software Services`;
   const description = pickMetaDescription(service.metaDescription, service.description, service.longDescription);
-  const url = `${site.url}/services/${service.slug}`;
+  const url = `${site.url}/services/${service.slug}/`;
   const image = service.image?.startsWith("http")
     ? service.image
     : `${site.url}${service.image || "/og-image.png"}`;

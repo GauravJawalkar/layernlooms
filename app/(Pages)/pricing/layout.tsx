@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     "software agency pricing models",
   ],
   alternates: {
-    canonical: "https://layernlooms.com/pricing",
+    canonical: "https://layernlooms.com/pricing/",
   },
   openGraph: {
     type: "website",
-    url: "https://layernlooms.com/pricing",
+    url: "https://layernlooms.com/pricing/",
     title: "Pricing Plans | LayerNLooms",
     description:
       "Transparent, flexible pricing models for web, mobile, and AI software engineering projects.",

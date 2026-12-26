@@ -13,11 +13,11 @@ export const metadata: Metadata = {
     "SaaS analytics case study",
   ],
   alternates: {
-    canonical: "https://layernlooms.com/portfolio",
+    canonical: "https://layernlooms.com/portfolio/",
   },
   openGraph: {
     type: "website",
-    url: "https://layernlooms.com/portfolio",
+    url: "https://layernlooms.com/portfolio/",
     title: "Portfolio & Case Studies | LayerNLooms",
     description:
       "Browse our portfolio of custom software engineering projects built for ambitious startups and enterprises.",

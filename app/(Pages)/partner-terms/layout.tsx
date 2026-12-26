@@ -13,11 +13,11 @@ export const metadata: Metadata = {
     "agency referral policy",
   ],
   alternates: {
-    canonical: "https://layernlooms.com/partner-terms",
+    canonical: "https://layernlooms.com/partner-terms/",
   },
   openGraph: {
     type: "website",
-    url: "https://layernlooms.com/partner-terms",
+    url: "https://layernlooms.com/partner-terms/",
     title: "Partner Programme Terms & Conditions | LayerNlooms",
     description:
       "Review the commercial terms, commission calculation, payout models, and lead protection governing the LayerNlooms Partner Programme.",

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "LayerNLooms | Custom Software & AI Development",
   description:
     "Custom software development agency building web applications, mobile apps, AI systems, and cloud infrastructure for startups and enterprises worldwide.",
-  alternates: { canonical: "https://layernlooms.com" },
+  alternates: { canonical: "https://layernlooms.com/" },
 };
 
 const BuildWhatsNext = dynamic(() => import("./components/Home/BuildWhatsNext"));

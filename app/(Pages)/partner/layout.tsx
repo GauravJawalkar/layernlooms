@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     "LayerNlooms partners",
   ],
   alternates: {
-    canonical: "https://layernlooms.com/partner",
+    canonical: "https://layernlooms.com/partner/",
   },
   openGraph: {
     type: "website",
-    url: "https://layernlooms.com/partner",
+    url: "https://layernlooms.com/partner/",
     title: "Partner Programme | Min. 10% Referral Commission | LayerNlooms",
     description:
       "Earn a minimum 10% referral commission (scalable based on project scale & scope) on custom software and AI projects. Turnkey & milestone payouts with 90-day lead protection.",

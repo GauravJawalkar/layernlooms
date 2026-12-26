@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     "AI software development agency",
   ],
   alternates: {
-    canonical: "https://layernlooms.com/about",
+    canonical: "https://layernlooms.com/about/",
   },
   openGraph: {
     type: "website",
-    url: "https://layernlooms.com/about",
+    url: "https://layernlooms.com/about/",
     title: "About Us | LayerNLooms",
     description:
       "Weaving Digital Experiences with Precision, Depth & AI. Discover our mission, values, and software engineering capabilities.",

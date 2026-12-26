@@ -232,7 +232,7 @@ export default function BlogPostClient({
                   },
                   table: ({ children }) => (
                     <div className="mb-8 overflow-x-auto rounded-2xl border border-border">
-                      <table className="w-full min-w-[32rem] text-sm">{children}</table>
+                      <table className="w-full min-w-full sm:min-w-[32rem] text-sm">{children}</table>
                     </div>
                   ),
                   thead: ({ children }) => (

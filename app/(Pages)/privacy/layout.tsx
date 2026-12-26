@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "How LayerNLooms collects, uses and protects personal data submitted through layernlooms.com.",
   alternates: {
-    canonical: `${site.url}/privacy`,
+    canonical: `${site.url}/privacy/`,
   },
   robots: {
     index: true,
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "article",
-    url: `${site.url}/privacy`,
+    url: `${site.url}/privacy/`,
     title: "Privacy Policy | LayerNLooms",
     description:
       "How LayerNLooms collects, uses and protects personal data submitted through layernlooms.com.",

@@ -13,11 +13,11 @@ export const metadata: Metadata = {
     "microservices guide",
   ],
   alternates: {
-    canonical: "https://layernlooms.com/blog",
+    canonical: "https://layernlooms.com/blog/",
   },
   openGraph: {
     type: "website",
-    url: "https://layernlooms.com/blog",
+    url: "https://layernlooms.com/blog/",
     title: "Blog & Technical Insights | LayerNLooms",
     description:
       "Deep dives into software architecture, AI engineering, modern frontend frameworks, and cloud infrastructure.",

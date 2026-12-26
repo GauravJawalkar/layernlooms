@@ -8,7 +8,7 @@ export default function NotFound() {
     <div className="min-h-[70vh] flex flex-col items-center justify-center relative overflow-hidden px-4">
       {/* Background Decorative Element */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 select-none pointer-events-none">
-        <h1 className="text-[9rem] sm:text-[16rem] md:text-[24rem] lg:text-[30rem] font-black text-foreground/[0.03] leading-none animate-pulse">
+        <h1 className="text-[6.5rem] sm:text-[14rem] md:text-[20rem] lg:text-[26rem] font-black text-foreground/[0.03] leading-none animate-pulse">
           404
         </h1>
       </div>

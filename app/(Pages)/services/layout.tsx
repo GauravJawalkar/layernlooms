@@ -14,11 +14,11 @@ export const metadata: Metadata = {
     "SaaS analytics platform",
   ],
   alternates: {
-    canonical: "https://layernlooms.com/services",
+    canonical: "https://layernlooms.com/services/",
   },
   openGraph: {
     type: "website",
-    url: "https://layernlooms.com/services",
+    url: "https://layernlooms.com/services/",
     title: "Our Services | LayerNLooms",
     description:
       "End-to-end software development services. Web, Mobile, AI, Cloud, UI/UX — engineered for high growth and enterprise performance.",
