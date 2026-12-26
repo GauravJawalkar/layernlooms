@@ -9,12 +9,12 @@ import {
   BookOpen,
   Briefcase,
   DollarSign,
+  Handshake,
   House,
   Info,
   Mail,
   Menu,
   Server,
-  Users,
   X,
 } from 'lucide-react';
 import Logo from './Logo';
@@ -33,7 +33,7 @@ const Navbar = () => {
     { name: 'Services', icon: Server, href: '/services' },
     { name: 'Portfolio', icon: Briefcase, href: '/portfolio' },
     { name: 'Blog', icon: BookOpen, href: '/blog' },
-    { name: 'Careers', icon: Users, href: '/careers' },
+    { name: 'Partner', icon: Handshake, href: '/partner' },
     { name: 'Pricing', icon: DollarSign, href: '/pricing' },
     { name: 'Contact', icon: Mail, href: '/contact' },
   ];
