@@ -84,6 +84,7 @@ export async function sendEmailNotification(
 
   const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(primary)}`, {
     method: "POST",
+    keepalive: true,
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",

@@ -226,63 +226,50 @@ export default function PartnerPage() {
       return;
     }
 
-    setFormStatus("submitting");
+    const snapshot = { ...formData };
+    const formattedMessage = [
+      `Phone / WhatsApp: ${snapshot.phone.trim()}`,
+      snapshot.message?.trim() ? `Message: ${snapshot.message.trim()}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
 
-    try {
-      let saved = false;
-      const formattedMessage = [
-        `Phone / WhatsApp: ${formData.phone.trim()}`,
-        formData.message?.trim() ? `Message: ${formData.message.trim()}` : "",
-      ]
-        .filter(Boolean)
-        .join("\n");
+    // Instant optimistic UI response (0ms wait for user)
+    setFormStatus("success");
 
-      try {
-        const { saveContact } = await import("@/app/lib/admin/contacts");
-        await saveContact({
-          name: formData.fullName.trim(),
-          email: formData.email.trim(),
-          company: formData.company?.trim() || "N/A",
-          projectType: `Partner Programme (${formData.partnerType || "Individual"})`,
-          budget: formData.payoutPreference || "Turnkey Settlement (14 Business Days)",
-          message: formattedMessage,
-        });
-        saved = true;
-      } catch (firestoreErr) {
+    // Save to Firestore and send email notification in the background (non-blocking)
+    void Promise.all([
+      import("@/app/lib/admin/contacts"),
+      import("@/app/lib/email"),
+    ]).then(([{ saveContact }, { sendEmailNotification }]) => {
+      void saveContact({
+        name: snapshot.fullName.trim(),
+        email: snapshot.email.trim(),
+        company: snapshot.company?.trim() || "N/A",
+        projectType: `Partner Programme (${snapshot.partnerType || "Individual"})`,
+        budget: snapshot.payoutPreference || "Turnkey Settlement (14 Business Days)",
+        message: formattedMessage,
+      }).catch((firestoreErr) => {
         console.warn("Firestore partner save fallback:", firestoreErr);
-      }
+      });
 
-      try {
-        const { sendEmailNotification } = await import("@/app/lib/email");
-        const sent = await sendEmailNotification({
-          subject: `New Partner Application: ${formData.fullName.trim()} (${formData.partnerType || "Individual"})`,
-          fromName: formData.fullName.trim(),
-          email: formData.email.trim(),
-          fields: {
-            Name: formData.fullName.trim(),
-            Email: formData.email.trim(),
-            "Phone / WhatsApp": formData.phone.trim(),
-            "Partner Type": formData.partnerType || "Individual",
-            Company: formData.company?.trim() || undefined,
-            "Payout Preference": formData.payoutPreference || undefined,
-            Message: formData.message?.trim() || undefined,
-          },
-        });
-        if (sent) saved = true;
-      } catch (emailErr) {
-        console.warn("Web3Forms partner email fallback:", emailErr);
-      }
-
-      if (!saved) {
-        throw new Error("Unable to submit your application right now.");
-      }
-
-      setFormStatus("success");
-    } catch (err) {
-      console.error("Partner submission client error:", err);
-      setFormStatus("error");
-      setErrorMessage("Unable to submit your application right now. Please reach out to contact@layernlooms.com.");
-    }
+      void sendEmailNotification({
+        subject: `New Partner Application: ${snapshot.fullName.trim()} (${snapshot.partnerType || "Individual"})`,
+        fromName: snapshot.fullName.trim(),
+        email: snapshot.email.trim(),
+        fields: {
+          Name: snapshot.fullName.trim(),
+          Email: snapshot.email.trim(),
+          "Phone / WhatsApp": snapshot.phone.trim(),
+          "Partner Type": snapshot.partnerType || "Individual",
+          Company: snapshot.company?.trim() || undefined,
+          "Payout Preference": snapshot.payoutPreference || undefined,
+          Message: snapshot.message?.trim() || undefined,
+        },
+      }).catch((emailErr) => {
+        console.warn("FormSubmit partner email fallback:", emailErr);
+      });
+    });
   };
 
   return (
