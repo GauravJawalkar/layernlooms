@@ -1,0 +1,13 @@
+# 301 redirects for legacy blog and portfolio slugs (fixes Search Console 404s)
+/blog/future-of-web-development-2026 /blog/the-future-of-web-development-in-2026/ 301
+/blog/future-of-web-development-2026/ /blog/the-future-of-web-development-in-2026/ 301
+/blog/why-your-business-needs-progressive-web-app /blog/why-your-business-needs-a-progressive-web-app/ 301
+/blog/why-your-business-needs-progressive-web-app/ /blog/why-your-business-needs-a-progressive-web-app/ 301
+/blog/complete-guide-cloud-migration /blog/the-complete-guide-to-cloud-migration/ 301
+/blog/complete-guide-cloud-migration/ /blog/the-complete-guide-to-cloud-migration/ 301
+/blog/optimizing-web-performance /blog/optimizing-web-performance-for-better-user-experience/ 301
+/blog/optimizing-web-performance/ /blog/optimizing-web-performance-for-better-user-experience/ 301
+/blog/how-to-choose-right-tech-stack /blog/how-to-choose-the-right-tech-stack-for-your-project/ 301
+/blog/how-to-choose-right-tech-stack/ /blog/how-to-choose-the-right-tech-stack-for-your-project/ 301
+/portfolio/ecomm-store /portfolio/ 301
+/portfolio/ecomm-store/ /portfolio/ 301
