@@ -36,22 +36,24 @@ const adminNav = [
 function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   const { user, loading, isSuperAdmin, logout } = useAdminAuth();
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname() || "";
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const isLoginPage = normalizedPath === "/admin/login";
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
-    if (!loading && !user && pathname !== "/admin/login") {
+    if (!loading && !user && !isLoginPage) {
       router.push("/admin/login");
     }
-  }, [loading, user, pathname, router]);
+  }, [loading, user, isLoginPage, router]);
 
-  const [prevPathname, setPrevPathname] = useState(pathname);
-  if (prevPathname !== pathname) {
-    setPrevPathname(pathname);
+  const [prevPathname, setPrevPathname] = useState(normalizedPath);
+  if (prevPathname !== normalizedPath) {
+    setPrevPathname(normalizedPath);
     setSidebarOpen(false);
   }
 
-  if (pathname === "/admin/login") return <>{children}</>;
+  if (isLoginPage) return <>{children}</>;
 
   if (loading) {
     return (
@@ -66,7 +68,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
 
   if (!user) return null;
 
-  const currentNav = adminNav.find((n) => n.href === "/admin" ? pathname === "/admin" : pathname.startsWith(n.href)) || adminNav[0];
+  const currentNav = adminNav.find((n) => n.href === "/admin" ? normalizedPath === "/admin" : normalizedPath.startsWith(n.href)) || adminNav[0];
 
   return (
     <div className="min-h-screen bg-background flex">
@@ -85,7 +87,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         <nav className="flex-1 px-3 space-y-1">
           {adminNav.map((item) => {
             if (item.href === "/admin/users" && !isSuperAdmin) return null;
-            const active = pathname === item.href;
+            const active = normalizedPath === item.href;
             return (
               <Link
                 key={item.name}
@@ -122,7 +124,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         <nav className="space-y-1">
           {adminNav.map((item) => {
             if (item.href === "/admin/users" && !isSuperAdmin) return null;
-            const active = pathname === item.href;
+            const active = normalizedPath === item.href;
             return (
               <Link
                 key={item.name}
