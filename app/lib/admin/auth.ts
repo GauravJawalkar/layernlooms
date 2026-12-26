@@ -39,6 +39,9 @@ export interface AdminUser {
 }
 
 export async function signIn(email: string, password: string) {
+  if (!auth || !db) {
+    throw new Error("Firebase is not configured. Check NEXT_PUBLIC_FIREBASE_* build variables in Cloudflare.");
+  }
   if (auth.currentUser) await firebaseSignOut(auth);
   const cred = await signInWithEmailAndPassword(auth, email, password);
   const userDoc = await getDocFromServer(doc(db, "users", cred.user.uid));
@@ -63,6 +66,9 @@ export async function signIn(email: string, password: string) {
 }
 
 export async function signUp(email: string, password: string, displayName?: string) {
+  if (!auth || !db) {
+    throw new Error("Firebase is not configured. Check NEXT_PUBLIC_FIREBASE_* build variables in Cloudflare.");
+  }
   const cred = await createUserWithEmailAndPassword(auth, email, password);
   await setDoc(doc(db, "users", cred.user.uid), {
     uid: cred.user.uid,
@@ -77,10 +83,12 @@ export async function signUp(email: string, password: string, displayName?: stri
 }
 
 export async function signOut() {
+  if (!auth) return;
   await firebaseSignOut(auth);
 }
 
 export async function getUserRole(uid: string): Promise<AdminUser | null> {
+  if (!db) return null;
   try {
     const snap = await getDocFromServer(doc(db, "users", uid));
     if (!snap.exists()) return null;
