@@ -10,7 +10,7 @@ import {
   resolveLastModified,
 } from "@/app/lib/firestore-content";
 
-export const revalidate = 3600;
+export const dynamic = "force-static";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

@@ -7,7 +7,7 @@ import {
   resolveLastModified,
 } from "@/app/lib/firestore-content";
 
-export const revalidate = 3600;
+export const dynamic = "force-static";
 
 /**
  * The blog and portfolio index pages render from Firestore, so the sitemap has

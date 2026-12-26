@@ -12,7 +12,7 @@ import {
 } from "@/app/lib/firestore-content";
 import { getBlogSocialImage } from "@/app/lib/blog-covers";
 
-export const revalidate = 3600;
+export const dynamic = "force-static";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
