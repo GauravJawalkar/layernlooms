@@ -324,13 +324,13 @@ export default function PortfolioDetailClient({
               </div>
             </dl>
 
-            {project.technologies.length > 0 && (
+            {(project.technologies || []).length > 0 && (
               <div className="mt-5 border-t border-border/70 pt-5">
                 <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
                   Technology
                 </p>
                 <ul className="mt-3 flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
+                  {(project.technologies || []).map((technology) => (
                     <li
                       key={technology}
                       className="rounded-full border border-border/80 bg-background px-3 py-1.5 text-[11px] font-medium text-foreground/80"

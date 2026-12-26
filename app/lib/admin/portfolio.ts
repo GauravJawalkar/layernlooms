@@ -69,6 +69,7 @@ export async function deleteProject(id: string) {
 }
 
 export async function getAllProjectsFromDb() {
+  if (!db) return [];
   const snap = await getDocsFromServer(collection(db, "portfolio"));
   return snap.docs.map((d) => ({ id: d.id, ...d.data() })) as AdminProject[];
 }

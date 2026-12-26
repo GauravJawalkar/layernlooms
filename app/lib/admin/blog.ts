@@ -63,6 +63,7 @@ export async function deleteBlogPost(id: string) {
 }
 
 export async function getAllBlogPostsFromDb() {
+  if (!db) return [];
   const snap = await getDocsFromServer(collection(db, "blog"));
   return snap.docs.map((d) => ({ id: d.id, ...d.data() })) as AdminBlogPost[];
 }

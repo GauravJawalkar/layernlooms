@@ -33,6 +33,9 @@ function serializeTimestamps(doc: Record<string, unknown>): Record<string, unkno
 }
 
 async function fetchCollection<T>(name: string): Promise<T[] | null> {
+  if (!db) {
+    return null;
+  }
   try {
     const snapshot = await getDocsFromServer(collection(db, name));
     return snapshot.docs.map((entry) =>

@@ -269,7 +269,7 @@ export default function BlogPostClient({
           <div className="mt-8 border-t border-border/70 pt-7">
             <div className="mb-8 flex flex-wrap items-center gap-2">
               <Tag className="mr-1 size-4 text-accent-current" />
-              {post.tags.map((tag) => (
+              {(post.tags || []).map((tag) => (
                 <span
                   key={tag}
                   className="rounded-full border border-border/80 bg-card px-3 py-1.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-accent-current/30 hover:text-accent-current"

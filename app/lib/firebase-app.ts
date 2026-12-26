@@ -1,4 +1,4 @@
-import { getApp, getApps, initializeApp } from "firebase/app";
+import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -9,6 +9,20 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+export const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.projectId
+);
+
+let _app: FirebaseApp | null = null;
+if (isFirebaseConfigured) {
+  try {
+    _app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  } catch (err) {
+    console.warn("Firebase app initialization skipped:", err);
+    _app = null;
+  }
+}
+
+export const app = _app as FirebaseApp;
 
 export default app;
