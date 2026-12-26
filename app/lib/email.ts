@@ -6,7 +6,7 @@ export interface EmailNotificationPayload {
 }
 
 const DEFAULT_GAS_EMAIL_URL =
-  "https://script.google.com/macros/s/AKfycbyR1kQG0ZCBESS3qk957_GHBazHF2AgE1ehAiud_LOpIbfrw2sR3U2rlLAiWtDeKDE51A/exec";
+  "https://script.google.com/macros/s/AKfycbyZ9Pcp0sDwIaPS8vsQTr8gyn2OoE3mpaInO02_29fBfzIxNIjjt0GNWxtwPoebpp93Mg/exec";
 
 const RECIPIENTS = [
   "info@layernlooms.com",
