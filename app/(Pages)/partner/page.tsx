@@ -27,57 +27,62 @@ const PRESET_AMOUNTS = [
   { label: "₹50,00,000", sublabel: "50 Lakhs", value: 5000000 },
 ];
 
-// ── 10 Comprehensive FAQs ──
+// ── 11 Comprehensive FAQs ──
 const partnerFaqs = [
   {
-    question: "Who is eligible to join the LayerNlooms Partner Programme?",
+    question: "Who is eligible to join the LayerNLooms Partner Programme?",
     answer:
-      "Our programme is open to technology consultants, enterprise architects, digital marketing agencies, UI/UX design studios, freelance software engineers, startup advisors, and business network leaders. Anyone who regularly engages with companies requiring custom software, web platforms, mobile apps, or AI engineering can join. Participation is completely free, non-exclusive, and requires zero upfront fees or minimum quotas.",
+      "Individuals can join the LayerNLooms Partner Programme in their personal capacity—company incorporation, LLP registration, or a business bank account is not mandatory to participate. The programme is open to freelancers, independent consultants, startup advisors, technology consultants, individual professionals, sole proprietors, agencies, and registered companies, subject to applicable legal requirements. Participation is completely free, non-exclusive, and requires zero joining fees or minimum quotas.",
   },
   {
     question: "How is the commission calculated, and can it increase beyond 10%?",
     answer:
-      "Referral commission starts at a guaranteed minimum baseline of 10% on the net eligible service fee after separating the statutory 18% GST component (Eligible Service Fee = Gross Invoice Amount ÷ 1.18). For example, on a ₹10,00,000 project, the GST component (18% Statutory Tax) is ₹1,52,542, the eligible fee base is ₹8,47,458, and the minimum 10% commission is ₹84,746. Furthermore, commission rates can scale higher according to the scale, deal size, recurring retainers, and technical complexity/scope of the project, as confirmed in your written Lead Acceptance Notice. Internal developer salaries and agency overheads are never deducted.",
+      "Referral commission starts at a guaranteed minimum baseline of 10% on eligible net engineering/service fees actually received and retained by LayerNLooms. Applicable GST, refunds, discounts, chargebacks, and separately invoiced third-party pass-through expenses are excluded. Where the entire eligible service amount is taxed at 18% GST, the GST-inclusive conversion formula (Eligible Service Fee = Gross Invoice Amount ÷ 1.18) applies. For example, on a ₹10,00,000 GST-inclusive project taxed solely at 18%, the GST component is ₹1,52,542, the eligible fee base is ₹8,47,458, and the minimum 10% commission is ₹84,746. If the project value is quoted exclusive of GST, commission is calculated directly on the eligible net service fee before GST. Commission rates can scale higher for larger deal sizes, retainers, and complex technical scopes, as confirmed in your written Lead Acceptance Notice.",
   },
   {
     question: "What are the two payout options (Turnkey vs. Milestone)?",
     answer:
-      "We offer two flexible settlement structures: Option 01 (Turnkey Settlement) pays 100% of your commission in a single consolidated lump-sum within 14 business days following full project delivery and complete client payment. Option 02 (Milestone-Based Settlement) pays out pro-rata within 7 business days each time the client clears an agreed milestone invoice, providing regular cash flow throughout the project lifecycle.",
+      "We offer two settlement structures, both with no minimum payout threshold: Turnkey Settlement pays the full commission within 14 business days after full client payment and project completion sign-off. Milestone-Based Settlement pays proportionate commission within 7 business days after each corresponding client milestone payment clears.",
   },
   {
     question: "How does the 90-day lead protection and follow-on policy work?",
     answer:
-      "Once LayerNlooms accepts your lead, the prospect is exclusively attributed to you for the entire active project lifecycle. In addition, our 90-day follow-on protection guarantees that if the same client signs any additional contract, scope expansion, or phase-two upgrade within 90 calendar days following delivery of the initial project, you automatically receive the identical 10% commission on that follow-on contract.",
+      "Once LayerNLooms accepts your lead and issues a written Lead Acceptance Notice, the prospect is protected and attributed to you throughout the entire active project lifecycle. In addition, our 90-day follow-on commission protection ensures that if the same client signs any additional contract, scope expansion, or phase-two engagement within 90 calendar days after project completion, you earn the applicable commission on eligible net service fees under the existing terms.",
   },
   {
     question: "Do I need to manage client communications, sales pitching, or technical delivery?",
     answer:
-      "No. Your role is strictly introduction-only. You identify and introduce the prospect to LayerNlooms. Our executive leadership and engineering architects conduct all discovery meetings, technical scoping, proposal drafting, contract negotiations, software development, QA testing, and ongoing client management. You enjoy zero delivery obligations.",
+      "No. Your role is strictly independent lead introduction. You identify and introduce the prospect to LayerNLooms. Our executive leadership and engineering architects conduct all discovery meetings, technical scoping, proposal drafting, contract negotiations, software development, QA testing, and ongoing client management. You enjoy zero delivery obligations and have no authority to bind LayerNLooms.",
   },
   {
-    question: "Which LayerNlooms services qualify for the 10% referral commission?",
+    question: "Which LayerNLooms services qualify for the minimum 10% referral commission?",
     answer:
-      "All custom engineering and digital transformation services delivered by LayerNlooms are eligible. This includes Custom Software Development, Modern Web Application Development, Native and Cross-Platform Mobile Apps (iOS & Android), AI & Machine Learning Solutions (LLMs, AI agents, RAG), SaaS Product Engineering, Cloud Infrastructure & DevOps, E-Commerce Systems, and Legacy Software Modernization.",
+      "All custom engineering and digital transformation services delivered by LayerNLooms are eligible. This includes Custom Software Development, Modern Web Application Development, Native and Cross-Platform Mobile Apps (iOS & Android), AI & Machine Learning Solutions (LLMs, AI agents, RAG), SaaS Product Engineering, Cloud Infrastructure & DevOps, E-Commerce Systems, and Legacy Software Modernization.",
   },
   {
-    question: "Is there any minimum referral quota or joining fee?",
+    question: "Is there any minimum referral quota, joining fee, or payout threshold?",
     answer:
-      "None whatsoever. Joining the LayerNlooms Partner Programme is 100% free. There are no monthly or quarterly referral quotas, no maintenance fees, and no minimum commission payout thresholds. Whether you refer one project or twenty, every qualified deal receives identical commercial priority.",
+      "None whatsoever. Joining the LayerNLooms Partner Programme is 100% free. There are no monthly or quarterly referral quotas, no maintenance fees, and no minimum payout threshold. Whether you refer one project or twenty, every qualified deal receives identical commercial priority.",
   },
   {
-    question: "What happens if a client cancels or receives a refund?",
+    question: "What happens if a client cancels, receives a discount, or gets a refund?",
     answer:
-      "Commissions are paid solely on net service fees actually received and retained by LayerNlooms. If a client terminates an engagement early or receives a partial refund for unfulfilled work, your commission is adjusted pro-rata based on the non-refundable net fees retained for delivered work.",
+      "Commissions are calculated solely on eligible net engineering/service fees actually received and retained by LayerNLooms, excluding applicable GST, refunds, discounts, chargebacks, and separately invoiced third-party pass-through expenses. If a client terminates an engagement early, receives a refund, or a payment is charged back, commission is adjusted accordingly based on the net non-refundable fees retained for delivered work.",
   },
   {
     question: "How are statutory taxes (TDS and GST) handled on my payouts?",
     answer:
-      "All payouts are disbursed directly via bank transfer (NEFT/RTGS/IMPS). In compliance with Indian tax regulations, statutory Tax Deducted at Source (TDS under Section 194H of the Income Tax Act) is deducted where applicable based on your PAN. If you or your organization is GST-registered, you can submit a valid GST invoice, and the applicable GST amount will be added to your payment.",
+      "All payouts are disbursed directly via bank transfer (NEFT/RTGS/IMPS). For payments from 1 April 2026 onward, applicable TDS is governed by Section 393(1), Table 1, Serial No. 1(ii) of the Income-tax Act, 2025 (subject to applicable provisions and CA review), currently at a 2% TDS rate where aggregate commission exceeds ₹20,000 in a financial year. Once the threshold is crossed, TDS is deducted on the entire relevant amount. Partners must provide a valid PAN during secure onboarding (not on the public registration form), and applicable TDS credit details will be provided. GST-registered partners should furnish a valid GSTIN and GST invoice wherever legally applicable; unregistered partners cannot charge GST and may submit a normal commission statement or payment claim.",
+  },
+  {
+    question: "Do individual referral partners need GST registration?",
+    answer:
+      "Not necessarily. In Maharashtra, service providers generally benefit from a ₹20 lakh annual aggregate turnover threshold before GST registration is required, subject to statutory exceptions under GST law. However, compulsory registration may apply in specific statutory situations (for example, certain inter-state taxable supplies unless exempted by notification, or where a person acts as an agent making supplies on behalf of another taxable person). Under the LayerNLooms Partner Programme, partners act strictly as independent lead introducers—not as agents making supplies on behalf of LayerNLooms. GST-registered partners must provide a valid GSTIN and issue a GST invoice wherever legally applicable. Unregistered partners cannot charge GST and may submit a normal commission statement or payment claim. Because GST applicability depends on individual facts and turnover, partners should consult their Chartered Accountant.",
   },
   {
     question: "How do I register a prospective client and ensure attribution?",
     answer:
-      "You can introduce a client by filling out the Partner Application Form on this page, or by emailing contact@layernlooms.com with the subject 'Partner Referral'. Our team performs a conflict check within 24 to 48 business hours to confirm the lead is not an active existing client, after which we issue a formal written Lead Acceptance Notice timestamping your attribution.",
+      "You can submit a lead through the partner portal on this page or by emailing contact@layernlooms.com. Our team performs conflict verification within 24–48 business hours to confirm the prospect is not an existing client, not in prior active discussions (within the preceding 90 days), and not already attributed to another partner. Once verified, we issue a written Lead Acceptance Notice timestamping your attribution.",
   },
 ];
 
@@ -98,9 +103,16 @@ export default function PartnerPage() {
   const [customInputValue, setCustomInputValue] = useState<string>("1000000");
   const [commissionRate, setCommissionRate] = useState<number>(10);
   const [customCommissionRate, setCustomCommissionRate] = useState<string>("10");
+  const [gstMode, setGstMode] = useState<"inclusive" | "exclusive">("inclusive");
 
-  const eligibleServiceFee = Math.round(projectAmount / 1.18);
-  const gstComponent = projectAmount - eligibleServiceFee;
+  const eligibleServiceFee =
+    gstMode === "inclusive" ? Math.round(projectAmount / 1.18) : projectAmount;
+  const gstComponent =
+    gstMode === "inclusive"
+      ? projectAmount - eligibleServiceFee
+      : Math.round(projectAmount * 0.18);
+  const grossProjectTotal =
+    gstMode === "inclusive" ? projectAmount : projectAmount + gstComponent;
   const partnerCommission = Math.round(eligibleServiceFee * (commissionRate / 100));
 
   const handleSelectPreset = (value: number) => {
@@ -170,7 +182,7 @@ export default function PartnerPage() {
     fullName: "",
     email: "",
     phone: "",
-    partnerType: "Technology Consultant / Advisor",
+    partnerType: "Individual",
     company: "",
     payoutPreference: "Turnkey Settlement (14 Business Days)",
     message: "",
@@ -370,7 +382,7 @@ export default function PartnerPage() {
                 <span className="text-3xl sm:text-4xl font-extrabold font-mono text-accent-current">Min. 10%</span>
                 <h3 className="text-lg font-bold text-foreground mt-3">Scalable Referral Reward</h3>
                 <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Guaranteed minimum 10% baseline earned on net eligible service fees after statutory 18% GST. Rates can scale higher based on contract scale, enterprise requirements, and technical scope.
+                  Guaranteed minimum 10% baseline earned on eligible net engineering/service fees actually received and retained, excluding applicable GST, refunds, discounts, chargebacks, and pass-through costs. Rates can scale higher based on contract scale and technical scope.
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-border/70">
@@ -428,6 +440,61 @@ export default function PartnerPage() {
         </section>
 
         {/* ========================================================= */}
+        {/* SECTION 2B: INDIVIDUAL PARTNER ELIGIBILITY                */}
+        {/* ========================================================= */}
+        <section id="eligibility" className="py-16 sm:py-24 border-b border-border/70">
+          <div className="mb-10 sm:mb-14">
+            <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
+              ELIGIBILITY
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
+              Open to Individuals & Independent Professionals
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-muted-foreground max-w-2xl">
+              You can join the LayerNLooms Partner Programme in your personal capacity. Company incorporation, LLP
+              registration, or a business bank account is not mandatory just to participate.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            <div className="p-6 sm:p-7 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent-current mb-2">
+                PERSONAL CAPACITY
+              </div>
+              <h3 className="text-base sm:text-lg font-bold text-foreground mb-2">No Entity Required</h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Individuals may apply without forming a company, registering an LLP, or holding a separate business bank
+                account. The Company / Organisation field on our registration form is strictly optional.
+              </p>
+            </div>
+
+            <div className="p-6 sm:p-7 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent-current mb-2">
+                WHO CAN JOIN
+              </div>
+              <h3 className="text-base sm:text-lg font-bold text-foreground mb-2">Professionals & Entities</h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Freelancers, independent consultants, startup advisors, technology consultants, and individual
+                professionals are eligible alongside sole proprietors, agencies, and registered companies—subject to
+                applicable legal requirements.
+              </p>
+            </div>
+
+            <div className="p-6 sm:p-7 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent-current mb-2">
+                PRIVACY & ONBOARDING
+              </div>
+              <h3 className="text-base sm:text-lg font-bold text-foreground mb-2">Safe, Simple Sign-Up</h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                We do not collect PAN, full bank account details, or other sensitive financial information on the public
+                registration form. Payout and tax details are collected securely only during onboarding after
+                acceptance.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================= */}
         {/* SECTION 3: ESTIMATE YOUR REFERRAL EARNINGS (CALCULATOR)    */}
         {/* ========================================================= */}
         <section id="calculator" className="py-16 sm:py-24 border-b border-border/70">
@@ -442,31 +509,69 @@ export default function PartnerPage() {
                 Referral Earnings
               </h2>
               <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
-                Calculate your potential referral earnings with LayerNlooms. Start with our guaranteed 10% minimum baseline, or select an optional elevated rate tailored to larger project scope and scale.
+                Calculate your potential referral earnings with LayerNLooms. Switch between GST-inclusive and
+                GST-exclusive project values, starting with our guaranteed minimum 10% baseline.
               </p>
 
               <div className="mt-8 space-y-4 text-xs sm:text-sm text-muted-foreground">
                 <div className="flex items-start gap-3">
                   <Check className="size-4 text-accent-current shrink-0 mt-0.5" />
-                  <span><strong>Minimum 10% Baseline:</strong> Guaranteed 10% minimum calculated on net eligible service fee after statutory 18% GST (Gross ÷ 1.18).</span>
+                  <span><strong>Minimum 10% Baseline:</strong> Calculated on eligible net engineering/service fees actually received and retained by LayerNLooms.</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="size-4 text-accent-current shrink-0 mt-0.5" />
-                  <span><strong>Optional Commission %:</strong> Test scalable rates (10%, 12%, 15%, 20% or custom) to preview earnings for high-scale or complex scopes.</span>
+                  <span><strong>GST-Inclusive & Exclusive:</strong> Toggle between invoice values inclusive of 18% GST (Gross ÷ 1.18) or net values exclusive of GST.</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="size-4 text-accent-current shrink-0 mt-0.5" />
-                  <span><strong>Two Payout Tracks:</strong> Turnkey (14 days) or Milestone-based (7 days).</span>
+                  <span><strong>Two Payout Tracks:</strong> Turnkey (14 business days) or Milestone-based (7 business days), with no minimum payout threshold.</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="size-4 text-accent-current shrink-0 mt-0.5" />
-                  <span><strong>90-Day Extension:</strong> Earn on all follow-on contracts signed by the client.</span>
+                  <span><strong>90-Day Extension:</strong> Earn on eligible follow-on contracts signed within 90 calendar days of project completion.</span>
                 </div>
               </div>
             </div>
 
             {/* Right Column: Calculator Box with Editable Input & Slider */}
             <div className="rounded-3xl border border-border/90 bg-card/85 backdrop-blur-md p-6 sm:p-8 shadow-xl shadow-black/5 dark:shadow-black/50">
+              {/* GST Basis Toggle */}
+              <div className="mb-5 flex items-center justify-between gap-3 flex-wrap">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                  Project Value Basis
+                </span>
+                <div
+                  role="group"
+                  aria-label="GST Calculation Basis"
+                  className="inline-flex rounded-full border border-border/80 bg-secondary/60 p-1"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={gstMode === "inclusive"}
+                    onClick={() => setGstMode("inclusive")}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                      gstMode === "inclusive"
+                        ? "bg-accent-current text-accent-current-foreground font-bold shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    Inclusive of GST
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={gstMode === "exclusive"}
+                    onClick={() => setGstMode("exclusive")}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                      gstMode === "exclusive"
+                        ? "bg-accent-current text-accent-current-foreground font-bold shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    Exclusive of GST
+                  </button>
+                </div>
+              </div>
+
               {/* Presets Row */}
               <div className="mb-6">
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
@@ -496,7 +601,7 @@ export default function PartnerPage() {
                   htmlFor="custom-calc-amount"
                   className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-2"
                 >
-                  EDITABLE PROJECT VALUE (CUSTOM AMOUNT)
+                  EDITABLE PROJECT VALUE ({gstMode === "inclusive" ? "INCL. 18% GST" : "EXCL. GST"})
                 </label>
 
                 {/* Big Input Box with Theme Accent Rupee */}
@@ -590,15 +695,17 @@ export default function PartnerPage() {
               {/* Summary Rows */}
               <div className="space-y-2.5 py-4 border-t border-border/80 text-xs sm:text-sm font-mono">
                 <div className="flex justify-between text-muted-foreground">
-                  <span>Total Project Value</span>
-                  <span className="text-foreground font-semibold">{formatINR(projectAmount)}</span>
+                  <span>{gstMode === "inclusive" ? "Gross Invoice (Incl. 18% GST)" : "Gross Invoice (With 18% GST)"}</span>
+                  <span className="text-foreground font-semibold">{formatINR(grossProjectTotal)}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
-                  <span>GST Component (18% Statutory Tax)</span>
-                  <span className="text-foreground/90 font-medium">- {formatINR(gstComponent)}</span>
+                  <span>GST Component (18% Assumed)</span>
+                  <span className="text-foreground/90 font-medium">
+                    {gstMode === "inclusive" ? `- ${formatINR(gstComponent)}` : `+ ${formatINR(gstComponent)}`}
+                  </span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
-                  <span>Eligible Service Fee</span>
+                  <span>Eligible Net Service Fee</span>
                   <span className="text-foreground font-semibold">{formatINR(eligibleServiceFee)}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
@@ -612,7 +719,7 @@ export default function PartnerPage() {
               {/* Big Highlighted Commission Output Box */}
               <div className="mt-2 p-5 rounded-2xl border border-border/80 bg-secondary/40 text-center">
                 <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-1">
-                  Partner Commission ({commissionRate}%)
+                  Estimated Partner Commission ({commissionRate}%)
                 </p>
                 <p className="text-4xl sm:text-5xl font-extrabold font-mono text-accent-current">
                   {formatINR(partnerCommission)}
@@ -620,14 +727,37 @@ export default function PartnerPage() {
                 <p className="text-[11px] text-muted-foreground mt-2 font-mono">
                   {commissionRate === 10
                     ? "* Guaranteed minimum baseline. Scalable higher for enterprise scope & larger contract volumes."
-                    : `* Calculated with optional ${commissionRate}% rate tailored to project scope & scale.`}
+                    : `* Estimated using optional ${commissionRate}% rate tailored to project scope & scale.`}
                 </p>
+              </div>
+
+              {/* Calculation Assumptions */}
+              <div className="mt-4 p-4 rounded-2xl border border-border/70 bg-background/60 text-[11px] text-muted-foreground leading-relaxed space-y-1.5">
+                <p className="font-mono font-bold uppercase tracking-wider text-foreground">
+                  Calculation Assumptions
+                </p>
+                <ul className="list-disc pl-4 space-y-1">
+                  <li>
+                    Commission is calculated solely on eligible net engineering/service fees actually received and
+                    retained by LayerNLooms, excluding applicable GST, refunds, discounts, chargebacks, and separately
+                    invoiced third-party pass-through expenses.
+                  </li>
+                  <li>
+                    The <span className="font-mono text-foreground">Gross Invoice ÷ 1.18</span> formula applies only
+                    when the entire eligible service amount is taxed at 18% GST.
+                  </li>
+                  <li>
+                    Estimates shown are pre-TDS. Applicable TDS (Section 393(1), Table 1, Serial No. 1(ii) of the
+                    Income-tax Act, 2025) and GST invoicing depend on partner tax status.
+                  </li>
+                </ul>
               </div>
 
               {/* Payout preview strip */}
               <div className="mt-4 pt-3 border-t border-border/70 flex items-center justify-between text-[11px] text-muted-foreground font-mono">
-                <span>Option 01: Turnkey (14d)</span>
-                <span>Option 02: Milestone (7d)</span>
+                <span>Turnkey: 14 business days</span>
+                <span>Milestone: 7 business days</span>
+                <span>No min. payout</span>
               </div>
             </div>
           </div>
@@ -658,12 +788,12 @@ export default function PartnerPage() {
                   OPTION 01 — FULL PROJECT DELIVERY (TURNKEY)
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Ideal for fixed-scope software deliverables and rapid MVPs. Receive 100% of your commission in a single
-                  consolidated lump sum within 14 business days of project sign-off and complete payment.
+                  Ideal for fixed-scope software deliverables and rapid MVPs. Receive your full commission in a single
+                  consolidated lump sum within <strong>14 business days</strong> after full client payment and project completion sign-off.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-border/80 text-xs font-mono text-muted-foreground">
-                • 100% single lump-sum transfer • Disbursed in 14 business days • Zero minimum threshold
+                • Full single lump-sum transfer • Disbursed in 14 business days • No minimum payout threshold
               </div>
             </div>
 
@@ -678,19 +808,19 @@ export default function PartnerPage() {
                   OPTION 02 — MILESTONE-BASED DELIVERY
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Ideal for multi-phase enterprise architectures, AI integrations, and ongoing retainers. Receive 10% commission
-                  incrementally within 7 business days each time the client clears an agreed milestone invoice.
+                  Ideal for multi-phase enterprise architectures, AI integrations, and ongoing retainers. Receive proportionate
+                  commission within <strong>7 business days</strong> after each corresponding client milestone payment clears.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-border/80 text-xs font-mono text-muted-foreground">
-                • Pro-rata phased payouts • Disbursed in 7 business days per cleared invoice • Continuous cash flow
+                • Pro-rata phased payouts • Disbursed in 7 business days per cleared milestone payment • No minimum payout threshold
               </div>
             </div>
           </div>
         </section>
 
         {/* ========================================================= */}
-        {/* SECTION 5: LEAD PROTECTION ACROSS TWO HORIZONS (2 CARDS)  */}
+        {/* SECTION 5: LEAD REGISTRATION & PROTECTION                 */}
         {/* ========================================================= */}
         <section className="py-16 sm:py-24 border-b border-border/70">
           <div className="mb-12 sm:mb-16">
@@ -698,35 +828,67 @@ export default function PartnerPage() {
               ATTRIBUTION GUARANTEE
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-              Lead Protection Across Two Horizons
+              Lead Registration &amp; Protection
             </h2>
             <p className="mt-3 text-sm sm:text-base text-muted-foreground max-w-2xl">
-              We protect your client relationships through two distinct commercial horizons.
+              A clear, timestamped verification workflow that protects your client relationships across two commercial horizons.
             </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+            <div className="p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent-current mb-2">
+                STEP 01 — SUBMIT LEAD
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Submit prospective client details through the partner portal on this page or by emailing{" "}
+                <a href="mailto:contact@layernlooms.com" className="text-foreground font-semibold hover:text-accent-current underline underline-offset-2">
+                  contact@layernlooms.com
+                </a>.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent-current mb-2">
+                STEP 02 — CONFLICT CHECK
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                We verify within <strong>24–48 business hours</strong> that the lead is not an existing client, not in
+                prior active discussions (preceding 90 days), and not already attributed to another partner.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent-current mb-2">
+                STEP 03 — ACCEPTANCE NOTICE
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Once cleared, LayerNLooms issues a formal written <strong>Lead Acceptance Notice</strong> timestamping
+                your attribution and confirming any agreed commission rate above the 10% baseline.
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Horizon 01 */}
             <div className="p-7 sm:p-9 rounded-3xl border border-border/80 bg-card/60 backdrop-blur-sm">
               <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground mb-3">
-                HORIZON 01 — ACTIVE BUILD
+                HORIZON 01 — ACTIVE PROJECT LIFECYCLE
               </div>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Once your referral is accepted, the client is exclusively attributed to you throughout the entire sales,
-                negotiation, and delivery lifecycle. Whether the project takes 4 weeks or 6 months, your 10% attribution
-                remains 100% locked.
+                Once your referral is accepted, the client is protected and attributed to you throughout the entire sales,
+                negotiation, and active project delivery lifecycle. Whether the project takes 4 weeks or 6 months, your
+                attribution remains locked.
               </p>
             </div>
 
             {/* Horizon 02 */}
             <div className="p-7 sm:p-9 rounded-3xl border border-accent-current/40 bg-card/70 backdrop-blur-sm">
               <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent-current mb-3">
-                HORIZON 02 — 90-DAY EXTENSION
+                HORIZON 02 — 90-DAY FOLLOW-ON PROTECTION
               </div>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Attribution doesn&apos;t end at project handover. Any follow-on development contracts, scope expansions, retainer
-                renewals, or phase-two roadmaps signed by that client within 90 calendar days following delivery completion
-                earn you the same 10% commission.
+                Protection continues after handover. Any follow-on contracts, scope expansions, retainer renewals, or
+                phase-two roadmaps signed by that client within 90 calendar days following project completion earn
+                commission according to our existing Partner Terms.
               </p>
             </div>
           </div>
@@ -738,31 +900,50 @@ export default function PartnerPage() {
         <section className="py-16 sm:py-24 border-b border-border/70">
           <div className="mb-12 sm:mb-16">
             <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
-              CORPORATE GOVERNANCE
+              CORPORATE GOVERNANCE &amp; TAXATION
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-              A Transparent & Compliant Model
+              A Transparent &amp; Compliant Model
             </h2>
             <p className="mt-3 text-sm sm:text-base text-muted-foreground max-w-2xl">
-              Clear, ethical rules governing commission eligibility, payment accountability, and independent status.
+              Clear rules governing commission eligibility, independent status, GST treatment, and TDS compliance for
+              payments from 1 April 2026 onward.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Card 1 */}
+            {/* Card 1: GST Information */}
             <div className="p-7 sm:p-9 rounded-3xl border border-border/80 bg-card/60 backdrop-blur-sm flex flex-col justify-between">
               <div>
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent-current mb-2">
+                  GST GUIDELINES
+                </div>
                 <h3 className="text-lg font-bold text-foreground mb-3">
-                  Payment Responsibility & Direct Accountability
+                  GST for Registered &amp; Unregistered Partners
                 </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Commissions are disbursed directly by <strong>LayerNlooms</strong> via electronic bank transfer. We take full
-                  financial accountability without intermediaries. Commission is payable on service fees actually received and
-                  retained by the Company.
-                </p>
+                <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed list-disc pl-4">
+                  <li>
+                    <strong className="text-foreground">GST-Registered Partners:</strong> Provide a valid GSTIN and
+                    issue a compliant GST invoice wherever legally applicable.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Unregistered Partners:</strong> Cannot charge GST and may submit
+                    a normal commission statement or payment claim for settlement.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Maharashtra Threshold:</strong> Service providers in Maharashtra
+                    generally have a ₹20 lakh annual aggregate turnover threshold for registration, subject to statutory
+                    exceptions.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Independent Introducer vs. Agent:</strong> Compulsory
+                    registration exceptions may apply in certain statutory cases. Partners act strictly as independent
+                    lead introducers—not as agents making supplies on behalf of LayerNLooms.
+                  </li>
+                </ul>
               </div>
               <div className="mt-5 pt-4 border-t border-border/70 flex items-center justify-between">
-                <span className="text-[11px] font-mono text-muted-foreground">Settlement Policy</span>
+                <span className="text-[11px] font-mono text-muted-foreground">Subject to statutory exceptions &amp; CA review</span>
                 <Link
                   href="/partner-terms"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-accent-current hover:underline"
@@ -773,16 +954,35 @@ export default function PartnerPage() {
               </div>
             </div>
 
-            {/* Card 2 */}
+            {/* Card 2: TDS Information */}
             <div className="p-7 sm:p-9 rounded-3xl border border-border/80 bg-card/60 backdrop-blur-sm flex flex-col justify-between">
               <div>
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent-current mb-2">
+                  TDS COMPLIANCE (FROM 1 APRIL 2026)
+                </div>
                 <h3 className="text-lg font-bold text-foreground mb-3">
-                  Partner Independence & Compliance
+                  Partner Independence &amp; TDS Deduction
                 </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Partners act as independent introducers, not employees or sales agents. There are no sales quotas or
-                  exclusivity lock-ins. All disbursements adhere to statutory Indian tax laws (TDS Section 194H / GST invoicing).
-                </p>
+                <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed list-disc pl-4">
+                  <li>
+                    <strong className="text-foreground">Applicable Provision:</strong> For payments from 1 April 2026
+                    onward, TDS is referenced under <strong>Section 393(1), Table 1, Serial No. 1(ii) of the Income-tax Act, 2025</strong>,
+                    subject to applicable provisions.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Rate &amp; Threshold:</strong> 2% TDS rate where annual
+                    aggregate commission exceeds ₹20,000, subject to applicable provisions. Once the threshold is crossed,
+                    TDS is deducted on the entire relevant amount.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">PAN &amp; Tax Credit:</strong> Partners must provide a valid PAN
+                    during secure onboarding after acceptance. Applicable TDS credit details will be provided.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Direct Payment:</strong> Commissions are disbursed directly by
+                    LayerNLooms via electronic bank transfer on net fees actually received and retained.
+                  </li>
+                </ul>
               </div>
               <div className="mt-5 pt-4 border-t border-border/70 flex items-center justify-between">
                 <span className="text-[11px] font-mono text-muted-foreground">Governance Terms</span>
@@ -922,7 +1122,7 @@ export default function PartnerPage() {
                       fullName: "",
                       email: "",
                       phone: "",
-                      partnerType: "Technology Consultant / Advisor",
+                      partnerType: "Individual",
                       company: "",
                       payoutPreference: "Turnkey Settlement (14 Business Days)",
                       message: "",
@@ -1008,12 +1208,15 @@ export default function PartnerPage() {
                       onChange={handleFormChange}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all cursor-pointer"
                     >
-                      <option value="Technology Consultant / Advisor">Technology Consultant / Advisor</option>
-                      <option value="Digital Agency / Studio Owner">Digital Agency / Studio Owner</option>
-                      <option value="Freelance Engineer / Designer">Freelance Engineer / Designer</option>
-                      <option value="Enterprise Executive / Director">Enterprise Executive / Director</option>
-                      <option value="Startup Investor / Incubator">Startup Investor / Incubator</option>
-                      <option value="Other">Other Strategic Partner</option>
+                      <option value="Individual">Individual</option>
+                      <option value="Freelancer">Freelancer</option>
+                      <option value="Independent Consultant">Independent Consultant</option>
+                      <option value="Startup Advisor">Startup Advisor</option>
+                      <option value="Technology Consultant">Technology Consultant</option>
+                      <option value="Sole Proprietor">Sole Proprietor</option>
+                      <option value="Agency">Agency</option>
+                      <option value="Registered Company">Registered Company</option>
+                      <option value="Other">Other</option>
                     </select>
                   </div>
 
@@ -1072,6 +1275,13 @@ export default function PartnerPage() {
                     . I acknowledge the minimum 10% commission framework (scalable based on scale & scope) and introduction-only scope.
                   </label>
                 </div>
+
+                {/* Secure Onboarding Notice */}
+                <p className="text-[11px] text-muted-foreground leading-relaxed bg-secondary/40 border border-border/70 rounded-xl px-4 py-3">
+                  For your security, we do <strong className="text-foreground">not</strong> collect PAN, full bank
+                  account numbers, or other sensitive financial information on this public form. Those details are
+                  collected separately during secure partner onboarding after your application is accepted.
+                </p>
 
                 {/* Submit Button */}
                 <button

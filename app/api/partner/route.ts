@@ -52,9 +52,9 @@ export async function POST(req: Request) {
           fullName,
           email,
           phone,
-          partnerType: partnerType || "Individual / Consultant",
+          partnerType: partnerType || "Individual",
           company: company || "N/A",
-          payoutPreference: payoutPreference || "Turnkey (14 Business Days)",
+          payoutPreference: payoutPreference || "Turnkey Settlement (14 Business Days)",
           message: message || "No message provided",
           createdAt: serverTimestamp(),
           read: false,
@@ -87,8 +87,8 @@ export async function POST(req: Request) {
           const safeEmail = escapeHtml(email);
           const safePhone = escapeHtml(phone);
           const safeCompany = escapeHtml(company || "Not specified");
-          const safePartnerType = escapeHtml(partnerType || "Technology Consultant / Other");
-          const safePayout = escapeHtml(payoutPreference || "Turnkey (14 Business Days)");
+          const safePartnerType = escapeHtml(partnerType || "Individual");
+          const safePayout = escapeHtml(payoutPreference || "Turnkey Settlement (14 Business Days)");
           const safeMessage = escapeHtml(message || "No initial note provided");
 
           await transporter.sendMail({

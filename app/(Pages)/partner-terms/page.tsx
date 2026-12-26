@@ -74,7 +74,7 @@ export default function PartnerTermsPage() {
               Partner Programme Terms & Conditions
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base">
-              Last Updated & Effective Date: November 2026 • Governing Entity: LayerNlooms (Pune, Maharashtra, India)
+              Last Updated &amp; Effective Date: December 2026 • Brand Name: LayerNLooms • Governing Entity: [Registered Company Name — pending confirmation from incorporation documents] (CIN: [To be updated])
             </p>
           </motion.div>
 
@@ -96,15 +96,19 @@ export default function PartnerTermsPage() {
               </div>
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>Scalable Scope & Scale:</strong> Commission percentages scale higher for enterprise scale, retainers & complex AI scope.</span>
+                <span><strong>Individual Eligibility:</strong> Open to individuals in personal capacity; company/LLP incorporation or business bank account is not mandatory.</span>
               </div>
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>GST Component (18% Statutory Tax):</strong> Standard statutory formulation: <code>Gross ÷ 1.18 × Commission %</code>.</span>
+                <span><strong>GST-Inclusive / Exclusive Base:</strong> <code>Gross ÷ 1.18</code> applies only where the entire eligible service fee is taxed at 18% GST.</span>
               </div>
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>90-Day Lead Protection:</strong> Active build attribution + 90-day extension on scope renewals.</span>
+                <span><strong>No Minimum Payout Threshold:</strong> Turnkey (14 business days) or Milestone-Based (7 business days) settlement options.</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
+                <span><strong>90-Day Lead Protection:</strong> Active project lifecycle protection + 90-day follow-on protection after completion.</span>
               </div>
             </div>
           </motion.div>
@@ -120,13 +124,16 @@ export default function PartnerTermsPage() {
             <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">1. Scope, Purpose & Independent Relationship</h2>
               <p>
-                These Partner Programme Terms & Conditions (&ldquo;Agreement&rdquo;) govern your participation as a referral and strategic partner (&ldquo;Partner&rdquo;) with <strong>LayerNlooms</strong>, a custom software and artificial intelligence development agency headquartered in Pune, Maharashtra, India (&ldquo;LayerNlooms&rdquo;, &ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;).
+                These Partner Programme Terms &amp; Conditions (&ldquo;Agreement&rdquo;) govern your participation as a referral and strategic partner (&ldquo;Partner&rdquo;) with <strong>LayerNLooms</strong> (legal entity: <strong>[Registered Company Name — pending confirmation from incorporation documents]</strong>, CIN: <strong>[To be updated]</strong>), having its registered office at <strong>[Full Registered Office Address, Pune, Maharashtra, India — pending confirmation from incorporation documents]</strong> (&ldquo;LayerNLooms&rdquo;, &ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;).
+              </p>
+              <p>
+                <strong>Individual &amp; Entity Eligibility:</strong> Individuals may join the LayerNLooms Partner Programme in their personal capacity. Company incorporation, LLP registration, or a business bank account is <strong>not</strong> mandatory to participate. Freelancers, independent consultants, startup advisors, technology consultants, individual professionals, sole proprietors, agencies, and registered companies are eligible, subject to applicable legal requirements. The Company / Organisation field on the registration form is optional.
               </p>
               <p>
                 By submitting a partner application or introducing prospective clients through our partner channels, you acknowledge that you have read, understood, and agreed to be legally bound by this Agreement:
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground">
-                <li><strong>Independent Contractor Status:</strong> The Partner acts solely as an independent introducer. Nothing in this Agreement creates an employment, partnership, joint venture, franchise, or agency relationship between LayerNlooms and the Partner.</li>
+                <li><strong>Independent Contractor Status:</strong> The Partner acts solely as an independent lead introducer. Nothing in this Agreement creates an employment, partnership, joint venture, franchise, or agency relationship between LayerNLooms and the Partner. In particular, the Partner does not act as an agent making supplies on behalf of LayerNLooms.</li>
                 <li><strong>Introduction-Only Role:</strong> The Partner&rsquo;s scope is strictly limited to identifying, recommending, and introducing prospective clients to LayerNlooms. Partners bear no responsibility for sales closing, pricing negotiations, contract drafting, software architecture, technical delivery, or client support.</li>
                 <li><strong>No Authority to Bind:</strong> The Partner possesses no authority, express or implied, to enter into agreements, make warranties, quote prices, issue binding commitments, or collect client payments on behalf of LayerNlooms.</li>
                 <li><strong>Non-Exclusive Engagement:</strong> This Agreement is non-exclusive for both parties. The Partner remains free to refer opportunities to other providers, and LayerNlooms is free to accept introductions from other partners.</li>
@@ -153,17 +160,17 @@ export default function PartnerTermsPage() {
 
             {/* Section 3 */}
             <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
-              <h2 className="text-xl font-bold text-foreground mb-3">3. Commission Rate, Scalable Scope Structure, GST Component (18% Statutory Tax) & Calculation Base</h2>
+              <h2 className="text-xl font-bold text-foreground mb-3">3. Commission Rate, Scalable Scope Structure, GST Treatment &amp; Calculation Base</h2>
               <p>
-                LayerNlooms pays a referral commission starting at a guaranteed minimum baseline of <strong>10%</strong> on net eligible service fees collected and retained by the Company from an accepted client referral:
+                LayerNLooms pays a referral commission starting at a guaranteed minimum baseline of <strong>10%</strong> on <strong>eligible net engineering/service fees actually received and retained by LayerNLooms</strong> from an accepted client referral. Applicable GST, refunds, discounts, chargebacks, and separately invoiced third-party pass-through expenses are explicitly excluded from the commissionable base.
               </p>
 
-              <div className="my-4 p-4 rounded-xl border border-border bg-secondary/50 font-mono text-xs sm:text-sm">
+              <div className="my-4 p-4 rounded-xl border border-border bg-secondary/50 font-mono text-xs sm:text-sm space-y-1">
                 <p className="font-semibold text-foreground mb-1">Standard Calculation Formulation:</p>
-                <p className="text-muted-foreground">1. Eligible Service Fee Base = Gross Project Invoice Amount ÷ 1.18</p>
-                <p className="text-muted-foreground">2. GST Component (18% Statutory Tax) = Gross Project Invoice Amount − Eligible Service Fee Base</p>
-                <p className="text-accent-current font-bold">3. Minimum Baseline Referral Commission (10%) = Eligible Service Fee Base × 10%</p>
-                <p className="text-xs text-muted-foreground mt-1">*(Or higher agreed scaled commission % for eligible enterprise/custom scopes)*</p>
+                <p className="text-muted-foreground">• If Quoted Inclusive of 18% GST: Eligible Net Service Fee = Gross Project Invoice Amount ÷ 1.18</p>
+                <p className="text-muted-foreground">• If Quoted Exclusive of GST: Eligible Net Service Fee = Net Engineering/Service Fee (before GST)</p>
+                <p className="text-accent-current font-bold">• Minimum Baseline Referral Commission (10%) = Eligible Net Service Fee × 10%</p>
+                <p className="text-xs text-muted-foreground mt-1">* The Gross Invoice ÷ 1.18 formula applies ONLY when the entire eligible service amount is taxed at 18% GST. Higher agreed scaled commission percentages may apply for enterprise/custom scopes.</p>
               </div>
 
               <h3 className="text-base font-bold text-foreground mt-4 mb-2">Scope & Scale Upward Scalability</h3>
@@ -215,13 +222,13 @@ export default function PartnerTermsPage() {
               </div>
 
               <p className="mt-4 font-semibold text-foreground">
-                Minimum Guaranteed Commission Across Standard Presets:
+                Minimum Guaranteed Commission Across Standard Presets (Assuming Entire Eligible Amount Taxed at 18% GST, Inclusive):
               </p>
               <div className="overflow-x-auto my-3">
                 <table className="w-full text-left text-xs sm:text-sm border-collapse border border-border">
                   <thead>
                     <tr className="bg-secondary/60 text-foreground">
-                      <th className="p-2.5 border border-border">Project Amount</th>
+                      <th className="p-2.5 border border-border">Gross Invoice (Incl. 18% GST)</th>
                       <th className="p-2.5 border border-border">GST Component (18%)</th>
                       <th className="p-2.5 border border-border">Eligible Service Fee</th>
                       <th className="p-2.5 border border-border font-semibold text-accent-current">Min. 10% Commission</th>
@@ -280,9 +287,9 @@ export default function PartnerTermsPage() {
                     Recommended for fixed-scope, single-milestone, and turnkey software deliverables.
                   </p>
                   <ul className="text-xs text-muted-foreground mt-3 space-y-1.5">
-                    <li>• <strong>Disbursement Timeline:</strong> Paid within <strong>14 business days</strong> following full (100%) client payment receipt and project completion sign-off.</li>
+                    <li>• <strong>Disbursement Timeline:</strong> Full commission paid within <strong>14 business days</strong> after full client payment and project completion sign-off.</li>
                     <li>• <strong>Payment Mode:</strong> Single consolidated lump-sum bank transfer (NEFT/RTGS/IMPS).</li>
-                    <li>• <strong>Minimum Threshold:</strong> None.</li>
+                    <li>• <strong>Minimum Threshold:</strong> No minimum payout threshold.</li>
                   </ul>
                 </div>
                 <div className="p-4 rounded-xl border border-border bg-card/80">
@@ -292,9 +299,9 @@ export default function PartnerTermsPage() {
                     Recommended for multi-phase, enterprise sprint architectures, and ongoing retainers.
                   </p>
                   <ul className="text-xs text-muted-foreground mt-3 space-y-1.5">
-                    <li>• <strong>Disbursement Timeline:</strong> Paid within <strong>7 business days</strong> following client payment clearance of each approved milestone invoice.</li>
-                    <li>• <strong>Payment Mode:</strong> Pro-rata incremental disbursements per cleared invoice.</li>
-                    <li>• <strong>Minimum Threshold:</strong> None.</li>
+                    <li>• <strong>Disbursement Timeline:</strong> Proportionate commission paid within <strong>7 business days</strong> after each corresponding client milestone payment clears.</li>
+                    <li>• <strong>Payment Mode:</strong> Pro-rata incremental disbursements per cleared milestone payment.</li>
+                    <li>• <strong>Minimum Threshold:</strong> No minimum payout threshold.</li>
                   </ul>
                 </div>
               </div>
@@ -344,22 +351,27 @@ export default function PartnerTermsPage() {
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground">
                 <li><strong>No Receipt, No Commission:</strong> If a client defaults on payment, breaches their contract, or fails to settle invoices, no commission is payable on the uncollected amounts.</li>
-                <li><strong>Scope Reductions & Partial Refunds:</strong> If an engagement scope is formally reduced or if a partial refund is issued to the client prior to completion, the Partner&rsquo;s commission will be calculated solely on the net retained service fee.</li>
+                <li><strong>Scope Reductions, Discounts &amp; Partial Refunds:</strong> If an engagement scope is reduced, a commercial discount is applied, or a partial refund is issued to the client, the Partner&rsquo;s commission will be calculated solely on the eligible net service fee actually received and retained.</li>
                 <li><strong>Clawback Provision:</strong> If LayerNlooms disburses commission for a payment that is subsequently charged back, reversed, or refunded due to client breach or legal dispute, LayerNlooms reserves the right to offset the excess amount against future partner payouts or request reimbursement.</li>
               </ul>
             </div>
 
             {/* Section 8 */}
             <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
-              <h2 className="text-xl font-bold text-foreground mb-3">8. Taxation, Invoicing & Indian Legal Compliance</h2>
+              <h2 className="text-xl font-bold text-foreground mb-3">8. Taxation, GST, TDS &amp; Indian Legal Compliance</h2>
               <p>
-                Both parties agree to adhere strictly to applicable Indian and international tax statutes:
+                Both parties agree to adhere strictly to applicable Indian and international tax statutes. <em>(Note: The GST and TDS provisions below are subject to applicable statutory provisions and final confirmation by LayerNLooms&rsquo; Chartered Accountant prior to publication.)</em>
               </p>
-              <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground">
-                <li><strong>Tax Deducted at Source (TDS):</strong> All commission payments made by LayerNlooms are subject to statutory withholding taxes, including TDS under Section 194H of the Indian Income Tax Act, 1961 (or equivalent applicable sections), at prevailing statutory rates. Partners must furnish a valid Permanent Account Number (PAN) prior to payment.</li>
-                <li><strong>GST Registered Partners:</strong> Partners registered under the Goods and Services Tax (GST) Act must provide a valid GST invoice along with their GSTIN. Applicable GST will be paid in addition to the 10% commission amount upon receipt of a compliant tax invoice.</li>
-                <li><strong>Unregistered Partners / Individuals:</strong> Partners not registered for GST will receive commission net of statutory TDS. The Partner bears sole responsibility for declaring income in their respective tax jurisdictions.</li>
+              <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                <li><strong>Tax Deducted at Source (TDS — From 1 April 2026 Onward):</strong> For commission payments made from <strong>1 April 2026 onward</strong>, applicable TDS is governed by <strong>Section 393(1), Table 1, Serial No. 1(ii) of the Income-tax Act, 2025</strong>, subject to applicable provisions. Currently, the applicable rate is <strong>2%</strong> where annual aggregate commission exceeds <strong>₹20,000</strong> in a financial year. Once the threshold is crossed, TDS is deducted on the entire relevant amount. Partners must provide a valid Permanent Account Number (PAN) during secure partner onboarding (not on the public registration form), and applicable TDS credit details will be provided.</li>
+                <li><strong>GST-Registered Partners (Including Registered Individuals):</strong> Partners registered under the Goods and Services Tax (GST) law must provide a valid GSTIN and issue a compliant GST invoice wherever legally applicable. Applicable GST will be paid in addition to the commission amount upon receipt of a valid tax invoice.</li>
+                <li><strong>Unregistered Individual Partners:</strong> Partners who are not registered under GST <strong>cannot charge GST</strong> and may submit a normal commission statement or payment claim for disbursement. Payouts will be settled net of any applicable TDS.</li>
+                <li><strong>Maharashtra GST Registration Threshold:</strong> Under GST law, service providers in Maharashtra generally have a <strong>₹20 lakh annual aggregate turnover threshold</strong> before registration is required, subject to statutory exceptions.</li>
+                <li><strong>Compulsory Registration Exceptions &amp; Independent Introducer Status:</strong> Compulsory GST registration may apply in specific statutory scenarios (such as certain inter-state taxable supplies unless exempted by notification, or where a person acts as an agent making supplies on behalf of another taxable person). Partners under this Agreement act solely as <strong>independent lead introducers</strong> and do <strong>not</strong> act as agents making supplies on behalf of LayerNLooms. Partners remain solely responsible for evaluating their own registration and tax obligations.</li>
               </ul>
+              <p className="mt-3 text-xs text-muted-foreground">
+                <strong>Public Registration Privacy:</strong> LayerNLooms does not collect PAN, full bank account details, or other sensitive financial information on the public registration form. These details are collected separately during secure partner onboarding after acceptance.
+              </p>
             </div>
 
             {/* Section 9 */}
@@ -401,8 +413,10 @@ export default function PartnerTermsPage() {
                 For official correspondence, referral submissions, agreement notices, or commission inquiries, please communicate directly with our partnership office:
               </p>
               <div className="not-prose mt-4 p-4 rounded-xl border border-border bg-secondary/40 text-xs sm:text-sm space-y-1 text-muted-foreground">
-                <p><strong className="text-foreground">LayerNlooms Partner Programme</strong></p>
-                <p>Corporate Office: Pune, Maharashtra, India</p>
+                <p><strong className="text-foreground">LayerNLooms Partner Programme</strong></p>
+                <p>Legal Entity Name: [Registered Company Name — pending confirmation from incorporation documents]</p>
+                <p>CIN: [To be updated as per Certificate of Incorporation]</p>
+                <p>Registered Office: [Full Registered Office Address, Pune, Maharashtra, India — to be updated]</p>
                 <p>Official Website: <a href="https://layernlooms.com" target="_blank" rel="noopener noreferrer" className="text-accent-current hover:underline">https://layernlooms.com</a></p>
                 <p>Partner Inquiries: <a href="mailto:contact@layernlooms.com" className="text-accent-current hover:underline">contact@layernlooms.com</a></p>
                 <p>Executive Office: <a href="mailto:info@layernlooms.com" className="text-accent-current hover:underline">info@layernlooms.com</a></p>
