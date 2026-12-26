@@ -84,36 +84,18 @@ export default function ContactForm() {
         setLoading(true);
         setSubmitError("");
         try {
-            let saved = false;
-            try {
-                const { saveContact } = await import("../../lib/admin/contacts");
-                await saveContact(form);
-                saved = true;
-            } catch (firestoreErr) {
-                console.warn("Firestore save fallback:", firestoreErr);
-            }
-
-            try {
-                const res = await fetch("/api/contact", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(form),
-                });
-                if (res.ok) saved = true;
-            } catch (emailErr) {
-                console.warn("Email API fallback:", emailErr);
-            }
-
-            if (!saved) {
-                throw new Error("Unable to deliver message right now. Please reach out directly to info@layernlooms.com or via WhatsApp.");
-            }
+            const { saveContact } = await import("../../lib/admin/contacts");
+            await saveContact(form);
 
             setSubmitted(true);
             setForm({ name: "", email: "", company: "", projectType: "", budget: "", message: "" });
             setProjectTypes(defaultProjectTypes);
             setTimeout(() => setSubmitted(false), 5000);
         } catch (err: unknown) {
-            const msg = err instanceof Error ? err.message : "Failed to send message. Please try again or contact us directly.";
+            const msg =
+                err instanceof Error && err.message
+                    ? err.message
+                    : "Unable to deliver message right now. Please reach out directly to info@layernlooms.com or via WhatsApp.";
             setSubmitError(msg);
             console.error("Contact submission error:", err);
         } finally {

@@ -25,6 +25,9 @@ export interface ContactSubmission {
 }
 
 export async function saveContact(data: Omit<ContactSubmission, "id" | "createdAt" | "read">) {
+  if (!db) {
+    throw new Error("Unable to connect to database. Please email info@layernlooms.com directly.");
+  }
   const docRef = await addDoc(collection(db, "contacts"), {
     ...data,
     read: false,
@@ -34,6 +37,7 @@ export async function saveContact(data: Omit<ContactSubmission, "id" | "createdA
 }
 
 export async function getAllContacts() {
+  if (!db) return [];
   const q = query(collection(db, "contacts"), orderBy("createdAt", "desc"));
   const snap = await getDocsFromServer(q);
   return snap.docs.map((d) => ({ id: d.id, ...d.data() })) as ContactSubmission[];

@@ -229,25 +229,26 @@ export default function PartnerPage() {
     setFormStatus("submitting");
 
     try {
-      const res = await fetch("/api/partner", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+      const { saveContact } = await import("@/app/lib/admin/contacts");
+      await saveContact({
+        name: formData.fullName.trim(),
+        email: formData.email.trim(),
+        company: formData.company?.trim() || "N/A",
+        projectType: `Partner Programme (${formData.partnerType || "Individual"})`,
+        budget: formData.payoutPreference || "Turnkey Settlement (14 Business Days)",
+        message: [
+          `Phone / WhatsApp: ${formData.phone.trim()}`,
+          formData.message?.trim() ? `Message: ${formData.message.trim()}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n"),
       });
 
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setFormStatus("success");
-      } else {
-        setFormStatus("error");
-        setErrorMessage(
-          data.error || "Submission failed. Please try again or email us directly at contact@layernlooms.com."
-        );
-      }
+      setFormStatus("success");
     } catch (err) {
       console.error("Partner submission client error:", err);
       setFormStatus("error");
-      setErrorMessage("Unable to connect to partner server. Please reach out to contact@layernlooms.com.");
+      setErrorMessage("Unable to submit your application right now. Please reach out to contact@layernlooms.com.");
     }
   };
 
