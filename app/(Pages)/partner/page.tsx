@@ -254,7 +254,7 @@ export default function PartnerPage() {
       });
 
       void sendEmailNotification({
-        subject: `New Partner Application: ${snapshot.fullName.trim()} (${snapshot.partnerType || "Individual"})`,
+        subject: `LayerNLooms Partner Application: ${snapshot.fullName.trim()} (${snapshot.partnerType || "Individual"})`,
         fromName: snapshot.fullName.trim(),
         email: snapshot.email.trim(),
         fields: {

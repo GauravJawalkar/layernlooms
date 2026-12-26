@@ -102,7 +102,7 @@ export default function ContactForm() {
             });
 
             void sendEmailNotification({
-                subject: `New Contact Inquiry from ${payload.name}`,
+                subject: `LayerNLooms Contact: ${payload.name}${payload.projectType ? ` — ${payload.projectType}` : ""}`,
                 fromName: payload.name,
                 email: payload.email,
                 fields: {
