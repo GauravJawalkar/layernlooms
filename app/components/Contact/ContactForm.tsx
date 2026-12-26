@@ -84,8 +84,40 @@ export default function ContactForm() {
         setLoading(true);
         setSubmitError("");
         try {
-            const { saveContact } = await import("../../lib/admin/contacts");
-            await saveContact(form);
+            let saved = false;
+            try {
+                const { saveContact } = await import("../../lib/admin/contacts");
+                await saveContact(form);
+                saved = true;
+            } catch (firestoreErr) {
+                console.warn("Firestore save fallback:", firestoreErr);
+            }
+
+            try {
+                const { sendEmailNotification } = await import("../../lib/email");
+                const sent = await sendEmailNotification({
+                    subject: `New Contact Inquiry from ${form.name}`,
+                    fromName: form.name,
+                    email: form.email,
+                    fields: {
+                        Name: form.name,
+                        Email: form.email,
+                        Company: form.company,
+                        "Project Type": form.projectType,
+                        Budget: form.budget,
+                        Message: form.message,
+                    },
+                });
+                if (sent) saved = true;
+            } catch (emailErr) {
+                console.warn("Web3Forms email fallback:", emailErr);
+            }
+
+            if (!saved) {
+                throw new Error(
+                    "Unable to deliver message right now. Please reach out directly to info@layernlooms.com or via WhatsApp."
+                );
+            }
 
             setSubmitted(true);
             setForm({ name: "", email: "", company: "", projectType: "", budget: "", message: "" });
