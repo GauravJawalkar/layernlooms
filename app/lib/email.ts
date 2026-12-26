@@ -5,57 +5,62 @@ export interface EmailNotificationPayload {
   fields: Record<string, string | undefined>;
 }
 
+const DEFAULT_GAS_EMAIL_URL =
+  "https://script.google.com/macros/s/AKfycbyR1kQG0ZCBESS3qk957_GHBazHF2AgE1ehAiud_LOpIbfrw2sR3U2rlLAiWtDeKDE51A/exec";
+
+const RECIPIENTS = [
+  "info@layernlooms.com",
+  "sanketpathare8808@gmail.com",
+  "jawalkarjay7@gmail.com"
+
+];
+
 /**
- * Sends a notification email over HTTPS using Web3Forms (free, browser-safe,
- * works with Next.js static export / Cloudflare Static Assets with zero Worker).
+ * Sends a notification email via Google Apps Script Web App (free, instant,
+ * delivers to all recipients simultaneously with zero Worker and zero spam ads).
  *
- * Setup:
- * 1. Go to https://web3forms.com and generate a free Access Key for your email.
- * 2. Add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=<your-key>` in `.env` and Cloudflare
- *    Dashboard → Settings → Builds → Build variables and secrets.
+ * Uses `Content-Type: text/plain;charset=utf-8` + `mode: "no-cors"` so the
+ * browser skips CORS preflight (Google Apps Script Web Apps don't respond to
+ * OPTIONS requests). The Apps Script `doPost(e)` parses `e.postData.contents`
+ * as JSON.
  */
 export async function sendEmailNotification(
   payload: EmailNotificationPayload
 ): Promise<boolean> {
-  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
-  if (!accessKey) {
-    console.warn(
-      "Web3Forms access key (NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY) is not configured; skipping email notification."
-    );
+  const endpoint =
+    process.env.NEXT_PUBLIC_GAS_EMAIL_URL?.trim() || DEFAULT_GAS_EMAIL_URL;
+
+  if (!endpoint) {
+    console.warn("Google Apps Script email URL is not configured.");
     return false;
   }
 
-  const body: Record<string, string> = {
-    access_key: accessKey,
-    subject: payload.subject,
-    from_name: payload.fromName,
-    replyto: payload.email,
-  };
-
+  const cleanFields: Record<string, string> = {};
   for (const [key, value] of Object.entries(payload.fields)) {
     if (value && value.trim()) {
-      body[key] = value.trim();
+      cleanFields[key] = value.trim();
     }
   }
 
-  const res = await fetch("https://api.web3forms.com/submit", {
+  const body = {
+    to: RECIPIENTS.join(","),
+    subject: payload.subject,
+    fromName: payload.fromName,
+    email: payload.email,
+    replyTo: payload.email,
+    fields: cleanFields,
+    ...cleanFields,
+  };
+
+  await fetch(endpoint, {
     method: "POST",
+    mode: "no-cors",
     keepalive: true,
     headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
+      "Content-Type": "text/plain;charset=utf-8",
     },
     body: JSON.stringify(body),
   });
-
-  if (!res.ok) {
-    throw new Error(`Web3Forms returned HTTP ${res.status}`);
-  }
-
-  const data = (await res.json()) as { success?: boolean; message?: string };
-  if (!data.success) {
-    throw new Error(data.message || "Web3Forms email delivery failed");
-  }
 
   return true;
 }
