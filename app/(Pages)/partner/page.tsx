@@ -259,13 +259,13 @@ export default function PartnerPage() {
           fromName: formData.fullName.trim(),
           email: formData.email.trim(),
           fields: {
-            "Applicant Name": formData.fullName.trim(),
+            Name: formData.fullName.trim(),
             Email: formData.email.trim(),
             "Phone / WhatsApp": formData.phone.trim(),
             "Partner Type": formData.partnerType || "Individual",
-            "Company / Agency": formData.company?.trim() || "N/A",
-            "Payout Preference": formData.payoutPreference || "Turnkey Settlement (14 Business Days)",
-            Message: formData.message?.trim() || "No message provided",
+            Company: formData.company?.trim() || undefined,
+            "Payout Preference": formData.payoutPreference || undefined,
+            Message: formData.message?.trim() || undefined,
           },
         });
         if (sent) saved = true;

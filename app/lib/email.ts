@@ -7,8 +7,27 @@ export interface EmailNotificationPayload {
   fields: Record<string, string | undefined>;
 }
 
-const DEFAULT_RECIPIENT =
-  process.env.NEXT_PUBLIC_NOTIFICATION_EMAIL?.trim() || "info@layernlooms.com";
+const DEFAULT_RECIPIENTS = [
+  "info@layernlooms.com",
+  "sanketpathare8808@gmail.com",
+  "gauravjawalkar8@gmail.com",
+];
+
+function getRecipients(): { primary: string; cc: string[] } {
+  const configured = process.env.NEXT_PUBLIC_NOTIFICATION_EMAIL?.trim();
+  const list = configured
+    ? configured
+        .split(",")
+        .map((e) => e.trim())
+        .filter(Boolean)
+    : DEFAULT_RECIPIENTS;
+
+  const unique = Array.from(new Set(list));
+  return {
+    primary: unique[0] || "info@layernlooms.com",
+    cc: unique.slice(1),
+  };
+}
 
 /**
  * Sends a notification email over HTTPS directly from the browser (works with
@@ -16,8 +35,8 @@ const DEFAULT_RECIPIENT =
  *
  * Priority:
  * 1. EmailJS (if NEXT_PUBLIC_EMAILJS_SERVICE_ID, TEMPLATE_ID, and PUBLIC_KEY are set)
- * 2. FormSubmit HTTPS API (https://formsubmit.co/ajax/...) — free, no API key needed
- *    (confirm the one-time activation email sent to your inbox on the first submission).
+ * 2. FormSubmit HTTPS API (https://formsubmit.co/ajax/...) — free, no API key needed,
+ *    delivers to primary recipient + all CC recipients simultaneously.
  */
 export async function sendEmailNotification(
   payload: EmailNotificationPayload
@@ -50,22 +69,26 @@ export async function sendEmailNotification(
     return true;
   }
 
-  // 2. Fallback: FormSubmit free HTTPS endpoint (no API key or Worker required)
-  const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(DEFAULT_RECIPIENT)}`, {
+  // 2. Fallback: FormSubmit free HTTPS endpoint (delivers to all recipients via _cc)
+  const { primary, cc } = getRecipients();
+  const body: Record<string, string> = {
+    _subject: payload.subject,
+    _replyto: payload.email,
+    _template: "table",
+    _captcha: "false",
+    ...cleanFields,
+  };
+  if (cc.length > 0) {
+    body._cc = cc.join(",");
+  }
+
+  const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(primary)}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
     },
-    body: JSON.stringify({
-      _subject: payload.subject,
-      _replyto: payload.email,
-      _template: "table",
-      _captcha: "false",
-      "From Name": payload.fromName,
-      Email: payload.email,
-      ...cleanFields,
-    }),
+    body: JSON.stringify(body),
   });
 
   if (!res.ok) {
