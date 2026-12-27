@@ -78,7 +78,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative rounded-3xl sm:rounded-4xl border border-neutral-200/80 dark:border-white/10 bg-card/70 dark:bg-neutral-950/70 backdrop-blur-xl shadow-lg shadow-neutral-950/5 dark:shadow-black/60 my-6 sm:my-8 lg:my-10 overflow-hidden transition-colors duration-500">
+    <footer className="relative rounded-3xl sm:rounded-4xl border border-white/90 ring-1 ring-neutral-200/70 dark:ring-0 dark:border-white/10 bg-white/85 dark:bg-neutral-950/70 backdrop-blur-xl shadow-[0_10px_32px_rgba(15,23,42,0.05)] dark:shadow-black/60 my-6 sm:my-8 lg:my-10 overflow-hidden transition-colors duration-500">
       {/* ── Ambient Background Lighting ── */}
       <div className="pointer-events-none absolute -top-40 right-0 w-[460px] h-[460px] rounded-full bg-gradient-to-br from-neutral-300/25 dark:from-white/[0.035] to-transparent blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 left-0 w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-neutral-400/15 dark:from-white/[0.025] to-transparent blur-3xl" />

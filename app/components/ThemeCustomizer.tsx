@@ -148,7 +148,7 @@ export default function ThemeCustomizer() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
-            className="no-snap mb-3 flex max-h-[min(82vh,44rem)] w-[calc(100vw-1.5rem)] max-w-sm sm:w-96 origin-bottom-right flex-col overflow-hidden rounded-2xl sm:rounded-[1.5rem] border border-border/70 bg-card/95 text-card-foreground shadow-2xl shadow-black/20 backdrop-blur-2xl"
+            className="no-snap mb-3 flex max-h-[min(82vh,44rem)] w-[calc(100vw-1.5rem)] max-w-sm sm:w-96 origin-bottom-right flex-col overflow-hidden rounded-2xl sm:rounded-[1.5rem] border border-border/70 bg-card/95 text-card-foreground shadow-2xl shadow-neutral-900/10 dark:shadow-black/40 backdrop-blur-2xl"
           >
             <header className="flex items-center justify-between border-b border-border/70 px-4 py-3 sm:px-5 sm:py-4">
               <div className="flex items-center gap-2.5 sm:gap-3">

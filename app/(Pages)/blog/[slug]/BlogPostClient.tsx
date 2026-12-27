@@ -103,8 +103,8 @@ export default function BlogPostClient({
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         >
           <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
-          <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-accent-current/10 blur-[130px]" />
-          <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-accent-current/5 blur-[110px]" />
+          <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-white/70 dark:bg-accent-current/10 blur-[130px]" />
+          <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-white/50 dark:bg-accent-current/5 blur-[110px]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-6 sm:px-8 sm:pb-16 sm:pt-10 lg:px-12 lg:pb-20 lg:pt-10">
@@ -281,7 +281,7 @@ export default function BlogPostClient({
 
             {/* Contextual Services Link for SEO & Internal Linking */}
             <div className="relative isolate overflow-hidden rounded-3xl border border-accent-current/20 bg-accent-current/[0.06] p-6 sm:p-8">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-20 -z-10 size-56 rounded-full bg-accent-current/10 blur-3xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-20 -z-10 size-56 rounded-full bg-white/70 dark:bg-accent-current/10 blur-3xl" />
               <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-accent-current">
                 Build what comes next
               </p>

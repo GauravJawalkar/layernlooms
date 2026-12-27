@@ -114,8 +114,8 @@ interface ThemeSnapshot {
 }
 
 const SERVER_SNAPSHOT: ThemeSnapshot = {
-  theme: 'system',
-  resolvedTheme: 'light',
+  theme: 'dark',
+  resolvedTheme: 'dark',
   scrollbarTheme: 'zinc',
   pointerTheme: 'zinc',
   pointerEnabled: false,
@@ -167,7 +167,7 @@ function resolveThemeMode(theme: Theme): 'light' | 'dark' {
 
 function readClientSnapshot(): ThemeSnapshot {
   const rawTheme = safeStorageGet('theme') as Theme | null;
-  const theme: Theme = rawTheme && VALID_THEMES.has(rawTheme) ? rawTheme : 'system';
+  const theme: Theme = rawTheme && VALID_THEMES.has(rawTheme) ? rawTheme : 'dark';
 
   const rawScrollbar = safeStorageGet('scrollbarTheme') as ScrollbarTheme | null;
   const scrollbarTheme: ScrollbarTheme =

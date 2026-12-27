@@ -373,8 +373,8 @@ function ServiceCard({
       /* Fixed card dimensions — no layout shift on hover */
       className={`relative flex-shrink-0 w-[240px] h-[295px] sm:w-[290px] sm:h-[350px] lg:w-[310px] rounded-2xl overflow-hidden cursor-pointer select-none border-[1.5px] transition-[background-color,border-color,box-shadow] duration-300 ease-out ${
         isActive
-          ? "bg-white border-black/50 dark:border-white/90 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.18)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)]"
-          : "bg-white dark:bg-[#080808] border-black/12 dark:border-white/22 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.6)]"
+          ? "bg-white border-neutral-300 dark:border-white/90 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.10)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)]"
+          : "bg-white/90 dark:bg-[#080808] border-neutral-200/80 dark:border-white/22 shadow-[0_4px_18px_-4px_rgba(15,23,42,0.05)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.6)]"
       }`}
     >
       {/* ── Full-card background image (non-hovered state) ── */}

@@ -157,7 +157,7 @@ const Navbar = () => {
       {/* ─── Desktop Floating Bottom Nav (appears when scrolling down) ─── */}
       <nav
         aria-label="Quick navigation"
-        className={`hidden lg:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-50 items-center gap-1 p-1.5 bg-background/90 dark:bg-neutral-900/90 backdrop-blur-2xl border border-neutral-200 dark:border-white/10 rounded-full shadow-[0_16px_40px_rgba(0,0,0,0.16)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-all duration-500 ${
+        className={`hidden lg:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-50 items-center gap-1 p-1.5 bg-white/85 dark:bg-neutral-900/90 backdrop-blur-2xl border border-white/90 ring-1 ring-neutral-200/70 dark:ring-0 dark:border-white/10 rounded-full shadow-[0_10px_30px_rgba(15,23,42,0.07)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-all duration-500 ${
           !visible && scrolled
             ? 'translate-y-0 opacity-100 scale-100'
             : 'translate-y-8 opacity-0 scale-95 pointer-events-none'

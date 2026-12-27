@@ -17,6 +17,7 @@ import {
   FileText,
 } from "lucide-react";
 import JsonLd, { getBreadcrumbSchema, getFAQPageSchema } from "@/app/components/JsonLd";
+import PartnerProcessMotion from "@/app/components/PartnerProcessMotion";
 
 // ── Preset Project Amounts ──
 const PRESET_AMOUNTS = [
@@ -288,11 +289,36 @@ export default function PartnerPage() {
       {/* ── Dynamic Theme Ambient Glows ── */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
-        <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-accent-current/10 blur-[140px]" />
-        <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-accent-current/5 blur-[120px]" />
+        <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-white/70 dark:bg-accent-current/10 blur-[140px]" />
+        <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-white/50 dark:bg-accent-current/5 blur-[120px]" />
       </div>
 
-      <div className=" relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4 pb-20">
+      <div className=" relative mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pt-4 pb-16 sm:pb-20">
+        {/* Responsive Quick-Jump Strip */}
+        <nav
+          aria-label="Partner page sections"
+          className="mb-6 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"
+        >
+          {[
+            { label: "Process", href: "#how-it-works" },
+            { label: "Why Us", href: "#why-layernlooms" },
+            { label: "Eligibility", href: "#eligibility" },
+            { label: "Calculator", href: "#calculator" },
+            { label: "Payouts", href: "#payout-options" },
+            { label: "Lead Protection", href: "#lead-protection" },
+            { label: "FAQ", href: "#partner-faq" },
+            { label: "Apply Now", href: "#register-partner" },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="shrink-0 rounded-full border border-border/80 bg-card/75 px-3.5 py-1.5 text-xs font-medium text-muted-foreground hover:border-accent-current/50 hover:text-foreground transition-colors backdrop-blur-sm"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
         {/* ========================================================= */}
         {/* SECTION 1: HERO SECTION (SPLIT 2-COLUMN)                  */}
         {/* ========================================================= */}
@@ -348,7 +374,7 @@ export default function PartnerPage() {
               initial={reduceMotion ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-3xl border border-border/90 bg-card/80 dark:bg-neutral-950/80 backdrop-blur-md p-6 sm:p-8 shadow-xl shadow-black/5 dark:shadow-black/50 divide-y divide-border/80"
+              className="rounded-3xl border border-white/90 ring-1 ring-neutral-200/70 dark:ring-0 dark:border-border/90 bg-white/85 dark:bg-neutral-950/80 backdrop-blur-md p-6 sm:p-8 shadow-xl shadow-neutral-900/5 dark:shadow-black/50 divide-y divide-border/80"
             >
               {/* Row 1: Min. 10% */}
               <div className="pb-6">
@@ -381,9 +407,14 @@ export default function PartnerPage() {
         </section>
 
         {/* ========================================================= */}
+        {/* SECTION 1B: MOTION GRAPHICS PROCESS EXPLAINER             */}
+        {/* ========================================================= */}
+        <PartnerProcessMotion />
+
+        {/* ========================================================= */}
         {/* SECTION 2: WHY PARTNER WITH LAYERNLOOMS? (4-CARD GRID)    */}
         {/* ========================================================= */}
-        <section className="py-16 sm:py-24 border-b border-border/70">
+        <section id="why-layernlooms" className="py-16 sm:py-24 border-b border-border/70">
           <div className="mb-12 sm:mb-16">
             <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
               WHY LAYERNLOOMS?
@@ -787,7 +818,7 @@ export default function PartnerPage() {
         {/* ========================================================= */}
         {/* SECTION 4: CHOOSE HOW YOU GET PAID (2 PAYOUT CARDS)        */}
         {/* ========================================================= */}
-        <section className="py-16 sm:py-24 border-b border-border/70">
+        <section id="payout-options" className="py-16 sm:py-24 border-b border-border/70">
           <div className="mb-12 sm:mb-16">
             <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
               SETTLEMENT SCHEDULES
@@ -843,7 +874,7 @@ export default function PartnerPage() {
         {/* ========================================================= */}
         {/* SECTION 5: LEAD REGISTRATION & PROTECTION                 */}
         {/* ========================================================= */}
-        <section className="py-16 sm:py-24 border-b border-border/70">
+        <section id="lead-protection" className="py-16 sm:py-24 border-b border-border/70">
           <div className="mb-12 sm:mb-16">
             <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
               ATTRIBUTION GUARANTEE
@@ -918,7 +949,7 @@ export default function PartnerPage() {
         {/* ========================================================= */}
         {/* SECTION 6: A TRANSPARENT & COMPLIANT MODEL (GOVERNANCE)   */}
         {/* ========================================================= */}
-        <section className="py-16 sm:py-24 border-b border-border/70">
+        <section id="governance" className="py-16 sm:py-24 border-b border-border/70">
           <div className="mb-12 sm:mb-16">
             <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
               CORPORATE GOVERNANCE &amp; TAXATION
@@ -1022,7 +1053,7 @@ export default function PartnerPage() {
         {/* ========================================================= */}
         {/* SECTION 7: FREQUENTLY ASKED QUESTIONS                     */}
         {/* ========================================================= */}
-        <section className="py-16 sm:py-24 border-b border-border/70">
+        <section id="partner-faq" className="py-16 sm:py-24 border-b border-border/70">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
               FREQUENTLY ASKED QUESTIONS

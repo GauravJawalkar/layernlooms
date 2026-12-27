@@ -79,8 +79,8 @@ export default function PortfolioPage() {
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         >
           <div className="absolute inset-0 opacity-[0.14] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
-          <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-accent-current/10 blur-[130px]" />
-          <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-accent-current/5 blur-[110px]" />
+          <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-white/70 dark:bg-accent-current/10 blur-[130px]" />
+          <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-white/50 dark:bg-accent-current/5 blur-[110px]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-8 sm:pb-16 sm:pt-10 lg:px-12 lg:pb-10">
@@ -140,7 +140,7 @@ export default function PortfolioPage() {
               aria-hidden="true"
               className="relative mx-auto hidden aspect-square w-full max-w-[34rem] items-center justify-center lg:flex"
             >
-              <div className="absolute inset-[12%] rounded-full bg-accent-current/10 blur-[70px]" />
+              <div className="absolute inset-[12%] rounded-full bg-white/70 dark:bg-accent-current/10 blur-[70px]" />
               <motion.div
                 className="absolute inset-[9%] rounded-full border border-border/80"
                 animate={reduceMotion ? undefined : { rotate: 360 }}
@@ -406,7 +406,7 @@ export default function PortfolioPage() {
       <section className="px-4 pb-12 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] border border-border bg-card px-5 py-10 sm:px-10 sm:py-16 lg:px-16">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div className="absolute -right-24 -top-40 size-[30rem] rounded-full bg-accent-current/10 blur-[100px]" />
+            <div className="absolute -right-24 -top-40 size-[30rem] rounded-full bg-white/70 dark:bg-accent-current/10 blur-[100px]" />
             <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_80%_30%,black,transparent_70%)]" />
           </div>
           <div className="relative flex flex-col gap-8 md:flex-row md:items-end md:justify-between">

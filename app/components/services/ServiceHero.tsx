@@ -16,8 +16,8 @@ export default function ServiceHero({ service }: { service: Service }) {
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <div className="absolute inset-0 opacity-[0.14] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
-        <div className="absolute -right-40 -top-40 size-[min(75vw,52rem)] rounded-full bg-accent-current/10 blur-[130px]" />
-        <div className="absolute -left-44 bottom-0 size-[min(45vw,30rem)] rounded-full bg-accent-current/5 blur-[110px]" />
+        <div className="absolute -right-40 -top-40 size-[min(75vw,52rem)] rounded-full bg-white/70 dark:bg-accent-current/10 blur-[130px]" />
+        <div className="absolute -left-44 bottom-0 size-[min(45vw,30rem)] rounded-full bg-white/50 dark:bg-accent-current/5 blur-[110px]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-8 sm:pb-20 sm:pt-8 lg:px-12 lg:pb-24">

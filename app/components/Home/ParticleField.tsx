@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { useTheme } from "@/app/context/ThemeContext";
 
 const PARTICLE_COUNT = 600;
 
@@ -24,6 +25,8 @@ const STATIC_POSITIONS = createDeterministicPositions(PARTICLE_COUNT);
 export default function ParticleField() {
   const ref = useRef<THREE.Points>(null);
   const positions = STATIC_POSITIONS;
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
   useFrame(() => {
     if (ref.current) {
@@ -42,12 +45,12 @@ export default function ParticleField() {
         />
       </bufferGeometry>
       <pointsMaterial
-        color="#ffffff"
+        color={isDark ? "#ffffff" : "#171717"}
         size={0.04}
         transparent
-        opacity={0.35}
+        opacity={isDark ? 0.35 : 0.22}
         sizeAttenuation
-        blending={THREE.AdditiveBlending}
+        blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
         depthWrite={false}
       />
     </points>

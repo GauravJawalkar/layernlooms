@@ -309,7 +309,7 @@ export default function AboutPage() {
               className="relative"
             >
               <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-primary/20 via-transparent to-primary/5 blur-2xl" />
-              <div className="relative aspect-[0.98] overflow-hidden rounded-[2rem] border border-border bg-card shadow-2xl shadow-black/10 dark:shadow-black/40 sm:aspect-[1.05]">
+              <div className="relative aspect-[0.98] overflow-hidden rounded-[2rem] border border-white/90 ring-1 ring-neutral-200/70 dark:ring-0 dark:border-border bg-white dark:bg-card shadow-2xl shadow-neutral-900/8 dark:shadow-black/40 sm:aspect-[1.05]">
                 <Image
                   src="/about.png"
                   alt="LayerNLooms team collaborating in their workspace"

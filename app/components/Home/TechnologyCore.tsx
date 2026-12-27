@@ -203,29 +203,29 @@ export default function TechnologyCore() {
             <rect x="610" y="69" width="10" height="6" rx="1" fill="url(#metallic-pin-h)" />
 
             {/* Top decorative traces and contact pads */}
-            <path d="M 420,20 L 420,4 Q 420,0 405,0 L 100,0" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="100" cy="4" r="3.5" className="stroke-neutral-200/80 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
+            <path d="M 420,20 L 420,4 Q 420,0 405,0 L 100,0" stroke="currentColor" className="text-neutral-300 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="100" cy="4" r="3.5" className="stroke-neutral-300 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
 
-            <path d="M 580,20 L 580,4 Q 580,0 595,0 L 900,0" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="900" cy="4" r="3.5" className="stroke-neutral-200/80 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
+            <path d="M 580,20 L 580,4 Q 580,0 595,0 L 900,0" stroke="currentColor" className="text-neutral-300 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="900" cy="4" r="3.5" className="stroke-neutral-300 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
 
-            <path d="M 452,20 L 452,0" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M 548,20 L 548,0" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M 484,20 L 484,0" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M 516,20 L 516,0" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 452,20 L 452,0" stroke="currentColor" className="text-neutral-300 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 548,20 L 548,0" stroke="currentColor" className="text-neutral-300 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 484,20 L 484,0" stroke="currentColor" className="text-neutral-300 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 516,20 L 516,0" stroke="currentColor" className="text-neutral-300 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
 
             {/* Side decorative traces and contact pads */}
-            <path d="M 380,48 L 50,48" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="50" cy="48" r="3.5" className="stroke-neutral-200/80 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
+            <path d="M 380,48 L 50,48" stroke="currentColor" className="text-neutral-300 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="50" cy="48" r="3.5" className="stroke-neutral-300 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
 
-            <path d="M 380,72 L 80,72" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="80" cy="72" r="3.5" className="stroke-neutral-200/80 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
+            <path d="M 380,72 L 80,72" stroke="currentColor" className="text-neutral-300 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="80" cy="72" r="3.5" className="stroke-neutral-300 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
 
-            <path d="M 620,48 L 950,48" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="950" cy="48" r="3.5" className="stroke-neutral-200/80 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
+            <path d="M 620,48 L 950,48" stroke="currentColor" className="text-neutral-300 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="950" cy="48" r="3.5" className="stroke-neutral-300 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
 
-            <path d="M 620,72 L 920,72" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="920" cy="72" r="3.5" className="stroke-neutral-200/80 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
+            <path d="M 620,72 L 920,72" stroke="currentColor" className="text-neutral-300 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="920" cy="72" r="3.5" className="stroke-neutral-300 dark:stroke-neutral-800 fill-white dark:fill-black" strokeWidth="1.5" />
 
             {/* Bottom decorative traces and contact pads */}
             <path d="M 420,100 L 420,115 Q 420,130 405,130 L 320,130" stroke="currentColor" className="text-neutral-200/80 dark:text-neutral-800" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

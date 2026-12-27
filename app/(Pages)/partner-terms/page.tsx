@@ -14,8 +14,23 @@ import {
 import JsonLd, { getBreadcrumbSchema } from "@/app/components/JsonLd";
 
 export default function PartnerTermsPage() {
+  const sections = [
+    { id: "sec-1", num: "01", label: "Scope & Eligibility" },
+    { id: "sec-2", num: "02", label: "Lead Submission & Check" },
+    { id: "sec-3", num: "03", label: "Commission & GST" },
+    { id: "sec-4", num: "04", label: "Payout Options" },
+    { id: "sec-5", num: "05", label: "90-Day Lead Protection" },
+    { id: "sec-6", num: "06", label: "Eligible Services" },
+    { id: "sec-7", num: "07", label: "Cancellations & Refunds" },
+    { id: "sec-8", num: "08", label: "TDS, GST & Compliance" },
+    { id: "sec-9", num: "09", label: "Confidentiality" },
+    { id: "sec-10", num: "10", label: "Term & Termination" },
+    { id: "sec-11", num: "11", label: "Governing Law" },
+    { id: "sec-12", num: "12", label: "Official Contacts" },
+  ];
+
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen rounded-2xl relative isolate overflow-hidden bg-background text-foreground">
       <JsonLd
         data={getBreadcrumbSchema([
           { name: "Home", url: "/" },
@@ -24,8 +39,15 @@ export default function PartnerTermsPage() {
         ])}
       />
 
-      <div className="relative pt-6 pb-16 sm:pt-10 sm:pb-24 overflow-hidden z-10">
-        <div className="mx-auto max-w-4xl px-3 sm:px-6 lg:px-8">
+      {/* Matching Dynamic Theme Ambient Glows */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
+        <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-white/70 dark:bg-accent-current/10 blur-[140px]" />
+        <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-white/50 dark:bg-accent-current/5 blur-[120px]" />
+      </div>
+
+      <div className="relative pt-4 pb-16 sm:pt-8 sm:pb-24 z-10">
+        <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
           {/* Top Navigation Strip */}
           <motion.div
             initial={{ opacity: 0, x: -10 }}
@@ -78,6 +100,47 @@ export default function PartnerTermsPage() {
             </p>
           </motion.div>
 
+          {/* Quick-Facts Scannable Strip (4 Key Numbers at a Glance) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+            <div className="rounded-2xl border border-border/80 bg-card/80 backdrop-blur-md p-4">
+              <div className="text-xl sm:text-2xl font-extrabold font-mono text-accent-current">Min. 10%</div>
+              <div className="text-xs font-semibold text-foreground mt-0.5">Base Commission</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Scales with enterprise scope</div>
+            </div>
+            <div className="rounded-2xl border border-border/80 bg-card/80 backdrop-blur-md p-4">
+              <div className="text-xl sm:text-2xl font-extrabold font-mono text-foreground">7d / 14d</div>
+              <div className="text-xs font-semibold text-foreground mt-0.5">Payout Settlement</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Milestone (7d) or Turnkey (14d)</div>
+            </div>
+            <div className="rounded-2xl border border-border/80 bg-card/80 backdrop-blur-md p-4">
+              <div className="text-xl sm:text-2xl font-extrabold font-mono text-accent-current">90 Days</div>
+              <div className="text-xs font-semibold text-foreground mt-0.5">Follow-On Shield</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Active lifecycle + 90d renewal</div>
+            </div>
+            <div className="rounded-2xl border border-border/80 bg-card/80 backdrop-blur-md p-4">
+              <div className="text-xl sm:text-2xl font-extrabold font-mono text-foreground">₹0</div>
+              <div className="text-xs font-semibold text-foreground mt-0.5">Joining &amp; Threshold</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Open to individuals &amp; firms</div>
+            </div>
+          </div>
+
+          {/* Mobile Quick-Jump Pills */}
+          <nav
+            aria-label="Jump to terms section"
+            className="lg:hidden mb-6 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"
+          >
+            {sections.map((sec) => (
+              <a
+                key={sec.id}
+                href={`#${sec.id}`}
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/75 px-3 py-1.5 text-xs font-medium text-muted-foreground hover:border-accent-current/50 hover:text-foreground transition-colors"
+              >
+                <span className="font-mono text-[10px] font-bold text-accent-current">{sec.num}</span>
+                {sec.label}
+              </a>
+            ))}
+          </nav>
+
           {/* Quick Summary Highlights Box */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -113,15 +176,34 @@ export default function PartnerTermsPage() {
             </div>
           </motion.div>
 
-          {/* Terms Content Sections */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-col gap-6"
-          >
-            {/* Section 1 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+          {/* Desktop Sticky TOC + Terms Content Sections */}
+          <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6 lg:gap-8 items-start">
+            <aside className="hidden lg:block sticky top-24 rounded-2xl border border-border/80 bg-card/80 backdrop-blur-md p-4 shadow-sm">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-accent-current mb-3">
+                Quick Navigation
+              </div>
+              <nav aria-label="Partner terms sections" className="space-y-1">
+                {sections.map((sec) => (
+                  <a
+                    key={sec.id}
+                    href={`#${sec.id}`}
+                    className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary/70 hover:text-foreground transition-colors"
+                  >
+                    <span className="font-mono text-[10px] font-bold text-accent-current">{sec.num}</span>
+                    <span className="truncate">{sec.label}</span>
+                  </a>
+                ))}
+              </nav>
+            </aside>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="flex flex-col gap-6"
+            >
+              {/* Section 1 */}
+              <div id="sec-1" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">1. Scope, Purpose & Independent Relationship</h2>
               <p>
                 These Partner Programme Terms &amp; Conditions (&ldquo;Agreement&rdquo;) govern your participation as a referral and strategic partner (&ldquo;Partner&rdquo;) with <strong>LayerNLooms</strong> (legal entity: <strong>[Registered Company Name — pending confirmation from incorporation documents]</strong>, CIN: <strong>[To be updated]</strong>), having its registered office at <strong>[Full Registered Office Address, Pune, Maharashtra, India — pending confirmation from incorporation documents]</strong> (&ldquo;LayerNLooms&rdquo;, &ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;).
@@ -141,8 +223,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 2 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
-              <h2 className="text-xl font-bold text-foreground mb-3">2. Referral Procedure, Conflict Checks & Lead Acceptance</h2>
+              <div id="sec-2" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <p>
                 To maintain complete transparency and protect attribution, all client referrals must be submitted through our approved channels:
               </p>
@@ -159,7 +240,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 3 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+              <div id="sec-3" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">3. Commission Rate, Scalable Scope Structure, GST Treatment &amp; Calculation Base</h2>
               <p>
                 LayerNLooms pays a referral commission starting at a guaranteed minimum baseline of <strong>10%</strong> on <strong>eligible net engineering/service fees actually received and retained by LayerNLooms</strong> from an accepted client referral. Applicable GST, refunds, discounts, chargebacks, and separately invoiced third-party pass-through expenses are explicitly excluded from the commissionable base.
@@ -274,7 +355,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 4 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+              <div id="sec-4" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">4. Payout Options, Settlement Cycles & Timelines</h2>
               <p>
                 Partners may select between two distinct settlement options to align with their cash flow expectations:
@@ -308,7 +389,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 5 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+              <div id="sec-5" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">5. Lead Protection Guarantee & 90-Day Follow-On Window</h2>
               <p>
                 LayerNlooms provides rigorous attribution protection to ensure partners are rewarded fairly:
@@ -321,7 +402,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 6 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+              <div id="sec-6" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">6. Eligible Services vs. Non-Commissionable Pass-Through Items</h2>
               <p>
                 Commissions apply to LayerNlooms custom engineering, web, mobile, and AI advisory services:
@@ -344,7 +425,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 7 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+              <div id="sec-7" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">7. Cancellations, Client Defaults & Refund Adjustments</h2>
               <p>
                 Referral commissions are fundamentally contingent upon LayerNlooms actually receiving and retaining cleared funds from the client:
@@ -357,7 +438,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 8 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+              <div id="sec-8" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">8. Taxation, GST, TDS &amp; Indian Legal Compliance</h2>
               <p>
                 Both parties agree to adhere strictly to applicable Indian and international tax statutes. <em>(Note: The GST and TDS provisions below are subject to applicable statutory provisions and final confirmation by LayerNLooms&rsquo; Chartered Accountant prior to publication.)</em>
@@ -375,7 +456,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 9 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+              <div id="sec-9" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">9. Confidentiality & Non-Disclosure</h2>
               <p>
                 During the term of this Agreement, Partners may gain access to non-public commercial, technical, and pricing information belonging to LayerNlooms or prospective clients. The Partner covenants that it shall keep all such information strictly confidential, shall not disclose it to any third party without prior written consent, and shall use it exclusively for the purposes of facilitating client introductions under this Agreement.
@@ -383,7 +464,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 10 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+              <div id="sec-10" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">10. Term, Termination & Modifications</h2>
               <p>
                 This Agreement commences upon the date of Partner application submission or initial accepted referral and continues until terminated:
@@ -396,7 +477,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 11 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+              <div id="sec-11" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">11. Governing Law & Jurisdiction</h2>
               <p>
                 This Agreement, its interpretation, and any disputes arising out of or in connection with the Partner Programme shall be governed by and construed in accordance with the laws of the Republic of India.
@@ -407,7 +488,7 @@ export default function PartnerTermsPage() {
             </div>
 
             {/* Section 12 */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+              <div id="sec-12" className="scroll-mt-24 p-5 sm:p-8 rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md shadow-sm prose prose-sm sm:prose-base dark:prose-invert max-w-none">
               <h2 className="text-xl font-bold text-foreground mb-3">12. Official Partner Communications & Inquiries</h2>
               <p>
                 For official correspondence, referral submissions, agreement notices, or commission inquiries, please communicate directly with our partnership office:
@@ -422,7 +503,8 @@ export default function PartnerTermsPage() {
                 <p>Executive Office: <a href="mailto:info@layernlooms.com" className="text-accent-current hover:underline">info@layernlooms.com</a></p>
               </div>
             </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
           {/* Bottom Action Cards */}
           <div className="mt-10 pt-8 border-t border-border/70 flex flex-col sm:flex-row items-center justify-between gap-4">

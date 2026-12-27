@@ -245,7 +245,7 @@ export default function ServiceDetailClient({ slug, initialService }: ServiceDet
               <div className="space-y-5 lg:sticky lg:top-28">
                 {/* Contact Card */}
                 <div className="group relative overflow-hidden rounded-[1.75rem] border border-border/80 bg-card p-6 shadow-sm sm:p-7">
-                  <div className="absolute -right-12 -top-14 size-40 rounded-full bg-accent-current/10 blur-3xl transition-colors duration-500 group-hover:bg-accent-current/20" />
+                  <div className="absolute -right-12 -top-14 size-40 rounded-full bg-white/70 dark:bg-accent-current/10 blur-3xl transition-colors duration-500 group-hover:bg-accent-current/20" />
                   <div className="relative">
                     <div className="mb-5 grid size-11 place-items-center rounded-2xl border border-accent-current/20 bg-accent-current/10 text-accent-current">
                       <Sparkles className="size-5" />

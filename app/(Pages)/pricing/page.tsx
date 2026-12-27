@@ -87,8 +87,8 @@ export default function PricingPage() {
             <section className=" rounded-2xl relative isolate overflow-hidden">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
                     <div className="absolute inset-0 opacity-[0.15] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
-                    <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-accent-current/10 blur-[130px]" />
-                    <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-accent-current/5 blur-[110px]" />
+                    <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-white/70 dark:bg-accent-current/10 blur-[130px]" />
+                    <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-white/50 dark:bg-accent-current/5 blur-[110px]" />
                 </div>
                 <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-10 pt-8 sm:px-8 sm:pb-16 sm:pt-16 lg:grid-cols-[1fr_0.8fr] lg:gap-16 lg:px-12 lg:pb-20 lg:pt-20">
                     <motion.div
@@ -138,7 +138,7 @@ export default function PricingPage() {
                         transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                         className="relative mx-auto w-full max-w-md"
                     >
-                        <div className="absolute -inset-8 rounded-full bg-accent-current/10 blur-[70px]" />
+                        <div className="absolute -inset-8 rounded-full bg-white/70 dark:bg-accent-current/10 blur-[70px]" />
                         <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-card/90 p-6 shadow-2xl shadow-foreground/5 backdrop-blur-xl sm:p-8">
                             <div className="flex items-center justify-between border-b border-border/70 pb-5">
                                 <div>
@@ -198,7 +198,7 @@ export default function PricingPage() {
                             }`}
                         >
                             {plan.featured && (
-                                <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 size-48 rounded-full bg-accent-current/10 blur-3xl" />
+                                <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 size-48 rounded-full bg-white/70 dark:bg-accent-current/10 blur-3xl" />
                             )}
                             <div>
                                 <div className="flex min-h-7 items-center justify-between gap-3">
@@ -306,8 +306,8 @@ export default function PricingPage() {
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-32 -z-10 size-96 rounded-full bg-accent-current/10 blur-[100px]" />
-                    <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-20 -z-10 size-80 rounded-full bg-accent-current/5 blur-[90px]" />
+                    <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-32 -z-10 size-96 rounded-full bg-white/70 dark:bg-accent-current/10 blur-[100px]" />
+                    <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-20 -z-10 size-80 rounded-full bg-white/50 dark:bg-accent-current/5 blur-[90px]" />
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-accent-current">Start with a conversation</p>
                     <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.045em] text-foreground sm:text-4xl">
                         Not sure which model fits your next move?

@@ -71,24 +71,24 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" ref={ref} className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-black text-white scroll-mt-20">
+    <section id="contact" ref={ref} className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-background text-foreground dark:bg-black dark:text-white scroll-mt-20">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Content */}
           <div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6">Let's Build Something Amazing</h2>
-            <p className="text-gray-300 text-lg mb-8">
+            <p className="text-muted-foreground dark:text-gray-300 text-lg mb-8">
               Have a project in mind? We'd love to hear about it. Fill out the form and our team will get back to you
               within 24 hours.
             </p>
             <div className="space-y-6">
               <div>
-                <p className="text-gray-400 text-sm mb-1">Email</p>
-                <p className="text-white font-medium">hello@layernlooms.com</p>
+                <p className="text-muted-foreground dark:text-gray-400 text-sm mb-1">Email</p>
+                <p className="text-foreground dark:text-white font-medium">hello@layernlooms.com</p>
               </div>
               <div>
-                <p className="text-gray-400 text-sm mb-1">Location</p>
-                <p className="text-white font-medium">San Francisco, CA</p>
+                <p className="text-muted-foreground dark:text-gray-400 text-sm mb-1">Location</p>
+                <p className="text-foreground dark:text-white font-medium">San Francisco, CA</p>
               </div>
             </div>
           </div>

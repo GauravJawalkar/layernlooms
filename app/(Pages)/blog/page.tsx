@@ -86,8 +86,8 @@ export default function BlogPage() {
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden "
         >
           <div className="absolute inset-0 opacity-[0.14] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
-          <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-accent-current/10 blur-[130px]" />
-          <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-accent-current/5 blur-[110px]" />
+          <div className="absolute -right-36 -top-32 size-[min(75vw,54rem)] rounded-full bg-white/70 dark:bg-accent-current/10 blur-[130px]" />
+          <div className="absolute -bottom-48 -left-40 size-[min(55vw,34rem)] rounded-full bg-white/50 dark:bg-accent-current/5 blur-[110px]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-8 sm:pb-16 sm:pt-16 lg:px-12 lg:pb-16 lg:pt-20">
@@ -385,7 +385,7 @@ export default function BlogPage() {
         <div className="relative isolate overflow-hidden rounded-3xl border border-border/80 bg-card px-5 py-10 sm:px-10 sm:py-16 lg:px-16">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-32 -z-10 size-96 rounded-full bg-accent-current/10 blur-[100px]"
+            className="pointer-events-none absolute -right-20 -top-32 -z-10 size-96 rounded-full bg-white/70 dark:bg-accent-current/10 blur-[100px]"
           />
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-accent-current">

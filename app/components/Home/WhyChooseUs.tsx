@@ -17,61 +17,34 @@ import {
 function CornerMonochromeGlow() {
   return (
     <>
-      {/* 1. Soft ambient monochrome radial glow - smoothly dissolves into background */}
+      {/* 1. Soft ambient monochrome radial glow - theme-aware */}
       <div
-        className="pointer-events-none absolute -bottom-20 -right-20 w-80 h-80 rounded-full blur-3xl select-none z-0"
+        className="pointer-events-none absolute -bottom-20 -right-20 w-80 h-80 rounded-full blur-3xl select-none z-0 opacity-0 dark:opacity-100"
         style={{
           background:
             "radial-gradient(circle at 65% 65%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 68%)",
         }}
       />
 
-      {/* 2. Softened silver/white contoured curves with subtle opacity & smooth gradient fade */}
+      {/* 2. Contoured curves visible in both light (crisp slate) and dark (silver) modes */}
       <svg
-        className="pointer-events-none absolute bottom-0 right-0 w-44 h-44 select-none z-0 overflow-visible opacity-55 dark:opacity-65 transition-opacity duration-300 group-hover:opacity-85"
+        className="pointer-events-none absolute bottom-0 right-0 w-44 h-44 select-none z-0 overflow-visible text-neutral-900/20 dark:text-white/60 transition-opacity duration-300 group-hover:opacity-90"
         viewBox="0 0 160 160"
         fill="none"
       >
         <path
           d="M 160,35 Q 105,105 32,160"
-          stroke="url(#silverGlowGradient1)"
-          strokeWidth="2"
+          stroke="currentColor"
+          strokeWidth="1.75"
           strokeLinecap="round"
         />
         <path
           d="M 160,65 Q 120,120 68,160"
-          stroke="url(#silverGlowGradient2)"
+          stroke="currentColor"
+          strokeOpacity="0.6"
           strokeWidth="1.2"
           strokeLinecap="round"
         />
-        <defs>
-          <linearGradient
-            id="silverGlowGradient1"
-            x1="160"
-            y1="35"
-            x2="32"
-            y2="160"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="25%" stopColor="#ffffff" stopOpacity="0.75" />
-            <stop offset="70%" stopColor="#d4d4d8" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#71717a" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient
-            id="silverGlowGradient2"
-            x1="160"
-            y1="65"
-            x2="68"
-            y2="160"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="30%" stopColor="#ffffff" stopOpacity="0.5" />
-            <stop offset="75%" stopColor="#d4d4d8" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#71717a" stopOpacity="0" />
-          </linearGradient>
-        </defs>
       </svg>
     </>
   );
@@ -313,9 +286,9 @@ function ReliabilityVisual({ isHovered }: { isHovered: boolean }) {
 /* ─── 04. Deep Technical Expertise Visual (Terminal Config) ─── */
 function ExpertiseVisual() {
   return (
-    <div className="relative w-full overflow-hidden rounded-xl border border-neutral-300/70 dark:border-white/10 bg-neutral-950 text-neutral-200 p-3 font-mono text-[11px] flex flex-col justify-between shadow-inner h-[130px] sm:h-[155px]">
+    <div className="relative w-full overflow-hidden rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 text-neutral-800 dark:text-neutral-200 p-3 font-mono text-[11px] flex flex-col justify-between shadow-inner h-[130px] sm:h-[155px]">
       {/* Title Bar with Mac Dots */}
-      <div className="flex items-center justify-between border-b border-neutral-800 pb-1.5">
+      <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-1.5">
         <div className="flex items-center gap-1.5">
           <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
           <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
@@ -327,23 +300,23 @@ function ExpertiseVisual() {
       {/* Code Snippet */}
       <div className="space-y-0.5 py-1 text-[10px] sm:text-[11px] leading-relaxed select-none overflow-x-auto">
         <div>
-          <span className="text-purple-400">export const</span>{" "}
-          <span className="text-blue-400">System</span> = {"{"}
+          <span className="text-purple-600 dark:text-purple-400">export const</span>{" "}
+          <span className="text-blue-600 dark:text-blue-400">System</span> = {"{"}
         </div>
         <div className="pl-3.5">
-          <span className="text-neutral-400">engineers:</span>{" "}
-          <span className="text-amber-300">&quot;Senior Staff Only&quot;</span>,
+          <span className="text-neutral-500 dark:text-neutral-400">engineers:</span>{" "}
+          <span className="text-amber-600 dark:text-amber-300">&quot;Senior Staff Only&quot;</span>,
         </div>
         <div className="pl-3.5">
-          <span className="text-neutral-400">typeSafety:</span>{" "}
-          <span className="text-emerald-400">true</span>,
+          <span className="text-neutral-500 dark:text-neutral-400">typeSafety:</span>{" "}
+          <span className="text-emerald-600 dark:text-emerald-400">true</span>,
         </div>
         <div>{"};"}</div>
       </div>
 
-      <div className="flex items-center justify-between text-[10px] text-neutral-500 border-t border-neutral-800 pt-1.5">
+      <div className="flex items-center justify-between text-[10px] text-neutral-500 border-t border-neutral-200 dark:border-neutral-800 pt-1.5">
         <span>✓ 0 errors, 0 warnings</span>
-        <span className="text-neutral-400">TypeScript 5.7</span>
+        <span className="text-neutral-600 dark:text-neutral-400">TypeScript 5.7</span>
       </div>
     </div>
   );

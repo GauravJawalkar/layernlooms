@@ -58,8 +58,8 @@ export default function ServicesPage() {
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         >
           <div className="absolute inset-0 opacity-[0.16] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
-          <div className="absolute -right-36 -top-32 size-[min(80vw,54rem)] rounded-full bg-accent-current/10 blur-[130px]" />
-          <div className="absolute -left-48 top-1/2 size-[min(55vw,34rem)] rounded-full bg-accent-current/5 blur-[110px]" />
+          <div className="absolute -right-36 -top-32 size-[min(80vw,54rem)] rounded-full bg-white/70 dark:bg-accent-current/10 blur-[130px]" />
+          <div className="absolute -left-48 top-1/2 size-[min(55vw,34rem)] rounded-full bg-white/50 dark:bg-accent-current/5 blur-[110px]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-8 sm:pb-16 sm:pt-14 lg:px-12 lg:pb-10 lg:pt-10">
@@ -115,31 +115,31 @@ export default function ServicesPage() {
               aria-hidden="true"
               className="relative mx-auto hidden aspect-square w-full max-w-[34rem] items-center justify-center lg:flex"
             >
-              <div className="absolute inset-[8%] rounded-full bg-accent-current/10 blur-[70px]" />
+              <div className="absolute inset-[8%] rounded-full bg-white/60 dark:bg-accent-current/10 blur-[70px]" />
               <motion.div
-                className="absolute inset-[10%] rounded-full border border-border/80"
+                className="absolute inset-[10%] rounded-full border border-neutral-200/80 dark:border-border/80"
                 animate={reduceMotion ? undefined : { rotate: 360 }}
                 transition={{ duration: 44, repeat: Infinity, ease: "linear" }}
               >
                 <span className="absolute left-[18%] top-[12%] size-2 rounded-full bg-accent-current shadow-[0_0_14px_var(--accent-current)]" />
               </motion.div>
               <motion.div
-                className="absolute inset-[18%] rounded-full border border-dashed border-accent-current/30"
+                className="absolute inset-[18%] rounded-full border border-dashed border-neutral-300/70 dark:border-accent-current/30"
                 animate={reduceMotion ? undefined : { rotate: -360 }}
                 transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
               />
-              <div className="absolute inset-[25%] rounded-full border border-border/60 bg-background/30 backdrop-blur-sm" />
+              <div className="absolute inset-[25%] rounded-full border border-white/90 dark:border-border/60 bg-white/55 dark:bg-background/30 backdrop-blur-sm" />
               <motion.div
-                className="absolute inset-[31%] rounded-full border border-accent-current/20"
+                className="absolute inset-[31%] rounded-full border border-neutral-200/70 dark:border-accent-current/20"
                 animate={reduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.5, 1, 0.5] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               />
-              <div className="relative z-10 grid size-[30%] place-items-center rounded-[1.5rem] sm:rounded-[2rem] border border-accent-current/30 bg-card/90 shadow-[0_0_80px_rgba(127,127,127,0.12)] backdrop-blur-xl">
+              <div className="relative z-10 grid size-[30%] place-items-center rounded-[1.5rem] sm:rounded-[2rem] border border-white dark:border-accent-current/30 bg-white/95 dark:bg-card/90 shadow-[0_12px_40px_rgba(15,23,42,0.06)] dark:shadow-[0_0_80px_rgba(127,127,127,0.12)] backdrop-blur-xl">
                 <Layers3 className="size-7 text-accent-current sm:size-11" strokeWidth={1.4} />
               </div>
 
               <motion.div
-                className="absolute right-0 top-[18%] w-32 rounded-xl sm:rounded-2xl border border-border/80 bg-card/90 p-2.5 shadow-xl backdrop-blur-xl sm:top-[23%] sm:w-48 sm:p-4"
+                className="absolute right-0 top-[18%] w-32 rounded-xl sm:rounded-2xl border border-white dark:border-border/80 bg-white/95 dark:bg-card/90 p-2.5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] dark:shadow-xl backdrop-blur-xl sm:top-[23%] sm:w-48 sm:p-4"
                 animate={reduceMotion ? undefined : { y: [0, -7, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               >
@@ -164,7 +164,7 @@ export default function ServicesPage() {
               </motion.div>
 
               <motion.div
-                className="absolute bottom-[16%] left-0 w-36 rounded-xl sm:rounded-2xl border border-border/80 bg-card/90 p-2.5 shadow-xl backdrop-blur-xl sm:bottom-[19%] sm:left-[2%] sm:w-52 sm:p-4"
+                className="absolute bottom-[16%] left-0 w-36 rounded-xl sm:rounded-2xl border border-white dark:border-border/80 bg-white/95 dark:bg-card/90 p-2.5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] dark:shadow-xl backdrop-blur-xl sm:bottom-[19%] sm:left-[2%] sm:w-52 sm:p-4"
                 animate={reduceMotion ? undefined : { y: [0, 7, 0] }}
                 transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
               >
@@ -178,7 +178,7 @@ export default function ServicesPage() {
                 </div>
               </motion.div>
 
-              <div className="absolute bottom-[4%] right-[8%] sm:bottom-[5%] sm:right-[15%] rounded-full border border-border/70 bg-background/80 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[7.5px] sm:text-[8px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-muted-foreground backdrop-blur">
+              <div className="absolute bottom-[4%] right-[8%] sm:bottom-[5%] sm:right-[15%] rounded-full border border-white dark:border-border/70 bg-white/90 dark:bg-background/80 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[7.5px] sm:text-[8px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-muted-foreground shadow-xs backdrop-blur">
                 One connected team
               </div>
             </motion.div>
