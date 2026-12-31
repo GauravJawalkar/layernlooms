@@ -75,7 +75,7 @@ export default function Portfolio() {
                   src={project.image || "/og-image.png"}
                   alt={project.name}
                   fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-300 grayscale group-hover:grayscale-0"
+                  className="object-cover group-hover:scale-110 transition-all duration-300 grayscale group-hover:grayscale-0"
                 />
               </div>
 

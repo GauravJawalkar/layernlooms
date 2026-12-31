@@ -192,7 +192,7 @@ export default function PortfolioDetailClient({
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 52vw"
-                className="object-contain grayscale contrast-110 transition-transform duration-1000 ease-out group-hover:scale-[1.025]"
+                className="object-contain grayscale contrast-110 transition-all duration-1000 ease-out group-hover:scale-[1.025] group-hover:grayscale-0 group-hover:contrast-100"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent-current/10 via-transparent to-transparent mix-blend-multiply dark:mix-blend-screen" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />

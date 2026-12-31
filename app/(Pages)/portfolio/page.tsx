@@ -345,7 +345,7 @@ export default function PortfolioPage() {
                         alt={project.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
-                        className="object-cover grayscale contrast-110 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        className="object-cover grayscale contrast-110 transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0 group-hover:contrast-100"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent opacity-90" />
                      
