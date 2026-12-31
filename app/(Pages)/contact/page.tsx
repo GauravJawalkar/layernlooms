@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import ContactForm from "../../components/Contact/ContactForm";
 import { StepsCard } from "../../components/Contact/ContactCard";
-import { Linkedin, Instagram, Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
+import { Linkedin, Instagram, Mail, MapPin, Phone, ArrowUpRight, Clock, Globe2, ShieldCheck, Layers3 } from "lucide-react";
 import Link from "next/link";
 import JsonLd, { getBreadcrumbSchema } from "@/app/components/JsonLd";
 import { GoogleIcon, WhatsAppIcon, XIcon } from "@/app/components/Icons";
@@ -87,11 +87,66 @@ export default function ContactPage() {
                 >
                     <motion.div
                         variants={fadeUp}
-                        className="min-w-0"
+                        className="min-w-0 space-y-4 lg:space-y-5"
                     >
                         <Suspense fallback={<div className="h-[34rem] w-full animate-pulse rounded-3xl border border-border/80 bg-card" />}>
                             <ContactForm />
                         </Suspense>
+
+                        {/* Typical Engagements */}
+                        <div className="rounded-2xl border border-border/80 bg-card/80 p-5 shadow-sm sm:p-6">
+                            <div className="mb-4 flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                                    <Layers3 className="size-3.5 text-accent-current" />
+                                    Typical Engagements
+                                </div>
+                                <Link
+                                    href="/services"
+                                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-foreground/80 hover:text-accent-current transition-colors"
+                                >
+                                    All services
+                                    <ArrowUpRight className="size-3" />
+                                </Link>
+                            </div>
+                            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                {[
+                                    { title: "MVP & Product Launch", time: "3–5 weeks", desc: "Discovery, UI/UX, core build & deploy." },
+                                    { title: "Web & Mobile Apps", time: "6–10 weeks", desc: "Full-stack platforms built to scale." },
+                                    { title: "AI & Automation", time: "2–6 weeks", desc: "LLM workflows, agents & integrations." },
+                                    { title: "Ongoing Engineering", time: "Monthly", desc: "Dedicated sprint & maintenance team." },
+                                ].map((item) => (
+                                    <div
+                                        key={item.title}
+                                        className="rounded-xl border border-border/70 bg-background/60 p-3.5"
+                                    >
+                                        <div className="flex items-center justify-between gap-2">
+                                            <p className="text-xs font-bold text-foreground">{item.title}</p>
+                                            <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{item.time}</span>
+                                        </div>
+                                        <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">{item.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Availability & Trust Strip */}
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                            <div className="rounded-2xl border border-border/80 bg-card/80 p-4">
+                                <Clock className="size-4 text-accent-current" />
+                                <p className="mt-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Working Hours</p>
+                                <p className="mt-1 text-xs font-semibold text-foreground">Mon–Sat, 10 AM–7 PM IST</p>
+                            </div>
+                            <div className="rounded-2xl border border-border/80 bg-card/80 p-4">
+                                <Globe2 className="size-4 text-accent-current" />
+                                <p className="mt-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Coverage</p>
+                                <p className="mt-1 text-xs font-semibold text-foreground">Pune &amp; Remote Worldwide</p>
+                            </div>
+                            <div className="rounded-2xl border border-border/80 bg-card/80 p-4">
+                                <ShieldCheck className="size-4 text-accent-current" />
+                                <p className="mt-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Confidentiality</p>
+                                <p className="mt-1 text-xs font-semibold text-foreground">NDA signed before kickoff</p>
+                            </div>
+                        </div>
                     </motion.div>
 
                     <div className="min-w-0 space-y-4 lg:space-y-5">

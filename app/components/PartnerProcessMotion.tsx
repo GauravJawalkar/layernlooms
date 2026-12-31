@@ -135,7 +135,7 @@ export default function PartnerProcessMotion() {
             className={`h-2 w-2 rounded-full ${
               isPaused || reduceMotion
                 ? "bg-muted-foreground/50"
-                : "animate-pulse bg-emerald-500"
+                : "animate-pulse bg-foreground"
             }`}
           />
           <span>
@@ -296,25 +296,25 @@ export default function PartnerProcessMotion() {
                   {/* Stage-specific live visual indicator */}
                   <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/70 pt-3 text-[11px] font-medium text-muted-foreground">
                     {activeIndex === 0 && (
-                      <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+                      <span className="inline-flex items-center gap-1.5 text-foreground">
                         <CheckCircle2 className="size-3.5" />
                         Portal / Email Submission Ready
                       </span>
                     )}
                     {activeIndex === 1 && (
-                      <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
+                      <span className="inline-flex items-center gap-1.5 text-foreground">
                         <Lock className="size-3.5" />
                         Timestamped Attribution Locked
                       </span>
                     )}
                     {activeIndex === 2 && (
-                      <span className="inline-flex items-center gap-1.5 text-sky-600 dark:text-sky-400">
+                      <span className="inline-flex items-center gap-1.5 text-foreground">
                         <Cpu className="size-3.5" />
                         Architects &amp; Engineering Active
                       </span>
                     )}
                     {activeIndex === 3 && (
-                      <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+                      <span className="inline-flex items-center gap-1.5 text-foreground">
                         <Clock className="size-3.5" />
                         7d Milestone / 14d Turnkey + 90d Shield
                       </span>
@@ -364,7 +364,7 @@ export default function PartnerProcessMotion() {
                     key={item}
                     className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground"
                   >
-                    <CheckCircle2 className="size-4 shrink-0 text-emerald-500 mt-0.5" />
+                    <CheckCircle2 className="size-4 shrink-0 text-foreground mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}

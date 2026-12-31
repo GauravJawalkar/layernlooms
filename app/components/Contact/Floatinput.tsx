@@ -36,12 +36,12 @@ export default function FloatInput({
             {/* Label */}
             <label
                 htmlFor={name}
-                className={`absolute left-3.5 sm:left-4 max-w-[calc(100%-2rem)] truncate transition-all duration-200 pointer-events-none z-10 ${
+                className={`absolute left-3.5 max-w-[calc(100%-2rem)] truncate transition-all duration-200 pointer-events-none z-10 ${
                     active
-                        ? `top-2 text-[10px] tracking-widest uppercase font-bold ${
+                        ? `top-1.5 text-[9.5px] tracking-widest uppercase font-bold ${
                             focused === name ? "text-accent-current" : "text-muted-foreground"
                         }`
-                        : `top-1/2 -translate-y-1/2 text-[13.5px] sm:text-sm ${
+                        : `top-1/2 -translate-y-1/2 text-[13px] ${
                             focused === name ? "text-accent-current" : "text-muted-foreground group-hover:text-foreground"
                         }`
                 }`}
@@ -71,14 +71,14 @@ export default function FloatInput({
                 autoComplete="off"
                 placeholder={active ? placeholder : ""}
                 required={required}
-                className={`h-[56px] sm:h-[58px] w-full rounded-xl border bg-secondary/30 text-base sm:text-sm text-foreground outline-none transition-all duration-200 placeholder:text-xs sm:placeholder:text-sm placeholder:text-muted-foreground/70
-                    ${active ? "pt-6 pb-2 px-3.5 sm:px-4" : "px-3.5 sm:px-4 py-3.5"}
+                className={`h-[48px] w-full rounded-xl border bg-background/80 text-sm text-foreground outline-none transition-all duration-200 placeholder:text-xs placeholder:text-muted-foreground/65
+                    ${active ? "pt-5 pb-1.5 px-3.5" : "px-3.5 py-2.5"}
                     ${icon ? "pl-10" : ""}
                     ${suffix ? "pr-16" : ""}
                     ${
                         focused === name
-                            ? "border-accent-current ring-2 ring-accent-current/15 bg-background"
-                            : "border-border/80 hover:border-accent-current/30"
+                            ? "border-accent-current ring-1 ring-accent-current bg-background"
+                            : "border-border/80 hover:border-accent-current/35"
                     }
                     disabled:bg-secondary disabled:cursor-not-allowed disabled:opacity-60
                 `}

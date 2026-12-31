@@ -9,6 +9,9 @@ import {
   CheckCircle2,
   ChevronDown,
   Handshake,
+  Percent,
+  Clock,
+  ShieldCheck,
   Mail,
   Send,
   Loader2,
@@ -18,6 +21,19 @@ import {
 } from "lucide-react";
 import JsonLd, { getBreadcrumbSchema, getFAQPageSchema } from "@/app/components/JsonLd";
 import PartnerProcessMotion from "@/app/components/PartnerProcessMotion";
+import CustomSelect from "@/app/components/CustomSelect";
+
+const PARTNER_CLASSIFICATIONS = [
+  "Individual",
+  "Freelancer",
+  "Independent Consultant",
+  "Startup Advisor",
+  "Technology Consultant",
+  "Sole Proprietor",
+  "Agency",
+  "Registered Company",
+  "Other",
+].map((label) => ({ value: label, label }));
 
 // ── Preset Project Amounts ──
 const PRESET_AMOUNTS = [
@@ -84,6 +100,11 @@ const partnerFaqs = [
     question: "How do I register a prospective client and ensure attribution?",
     answer:
       "You can submit a lead through the partner portal on this page or by emailing contact@layernlooms.com. Our team performs conflict verification within 24–48 business hours to confirm the prospect is not an existing client, not in prior active discussions (within the preceding 90 days), and not already attributed to another partner. Once verified, we issue a written Lead Acceptance Notice timestamping your attribution.",
+  },
+  {
+    question: "Is the programme non-exclusive, and can I leave anytime?",
+    answer:
+      "Yes. Participation is completely non-exclusive with no lock-in period or termination penalty. You are free to collaborate with other agencies or step away at any time, while any previously accepted and attributed leads remain protected under your existing written Lead Acceptance Notice.",
   },
 ];
 
@@ -294,31 +315,6 @@ export default function PartnerPage() {
       </div>
 
       <div className=" relative mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pt-4 pb-16 sm:pb-20">
-        {/* Responsive Quick-Jump Strip */}
-        <nav
-          aria-label="Partner page sections"
-          className="mb-6 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"
-        >
-          {[
-            { label: "Process", href: "#how-it-works" },
-            { label: "Why Us", href: "#why-layernlooms" },
-            { label: "Eligibility", href: "#eligibility" },
-            { label: "Calculator", href: "#calculator" },
-            { label: "Payouts", href: "#payout-options" },
-            { label: "Lead Protection", href: "#lead-protection" },
-            { label: "FAQ", href: "#partner-faq" },
-            { label: "Apply Now", href: "#register-partner" },
-          ].map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="shrink-0 rounded-full border border-border/80 bg-card/75 px-3.5 py-1.5 text-xs font-medium text-muted-foreground hover:border-accent-current/50 hover:text-foreground transition-colors backdrop-blur-sm"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
         {/* ========================================================= */}
         {/* SECTION 1: HERO SECTION (SPLIT 2-COLUMN)                  */}
         {/* ========================================================= */}
@@ -427,14 +423,19 @@ export default function PartnerPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
             {/* Card 1: Min. 10% */}
-            <div className="p-7 sm:p-9 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm hover:border-accent-current/40 transition-all duration-300 flex flex-col justify-between">
+            <div className="h-full p-5 sm:p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm hover:border-accent-current/40 transition-all duration-300 flex flex-col justify-between">
               <div>
-                <span className="text-3xl sm:text-4xl font-extrabold font-mono text-accent-current">Min. 10%</span>
-                <h3 className="text-lg font-bold text-foreground mt-3">Scalable Referral Reward</h3>
-                <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Guaranteed minimum 10% baseline earned on eligible net engineering/service fees actually received and retained, excluding applicable GST, refunds, discounts, chargebacks, and pass-through costs. Rates can scale higher based on contract scale and technical scope.
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-border/80 bg-secondary/70 text-foreground">
+                    <Percent className="size-4" />
+                  </span>
+                  <span className="text-xl font-extrabold font-mono text-accent-current">Min. 10%</span>
+                </div>
+                <h3 className="text-base font-bold text-foreground">Scalable Referral Reward</h3>
+                <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                  Guaranteed minimum 10% baseline on eligible net engineering fees retained (excl. GST, refunds, discounts &amp; pass-through costs), scaling higher with scope.
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-border/70">
@@ -449,33 +450,67 @@ export default function PartnerPage() {
             </div>
 
             {/* Card 2: 14d / 7d */}
-            <div className="p-7 sm:p-9 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm hover:border-accent-current/40 transition-all duration-300">
-              <span className="text-3xl sm:text-4xl font-extrabold font-mono text-foreground">14d / 7d</span>
-              <h3 className="text-lg font-bold text-foreground mt-3">Two Payout Options</h3>
-              <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Choose between 14-day Turnkey settlement upon project sign-off or 7-day Milestone payouts as each phase invoice
-                is cleared by the client.
-              </p>
+            <div className="h-full p-5 sm:p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm hover:border-accent-current/40 transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-border/80 bg-secondary/70 text-foreground">
+                    <Clock className="size-4" />
+                  </span>
+                  <span className="text-xl font-extrabold font-mono text-foreground">14d / 7d</span>
+                </div>
+                <h3 className="text-base font-bold text-foreground">Two Payout Options</h3>
+                <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                  Choose between 14-day Turnkey settlement upon project sign-off or 7-day Milestone payouts as each phase invoice clears.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-border/70">
+                <a
+                  href="#payout-options"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground/80 hover:text-accent-current hover:underline"
+                >
+                  View Payout Tracks
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              </div>
             </div>
 
             {/* Card 3: 90d+ */}
-            <div className="p-7 sm:p-9 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm hover:border-accent-current/40 transition-all duration-300">
-              <span className="text-3xl sm:text-4xl font-extrabold font-mono text-accent-current">90d+</span>
-              <h3 className="text-lg font-bold text-foreground mt-3">Lead Protection</h3>
-              <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Full active project lifecycle protection plus an additional 90-day extension on any follow-on contracts, scope
-                expansions, or retainer renewals.
-              </p>
+            <div className="h-full p-5 sm:p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm hover:border-accent-current/40 transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-border/80 bg-secondary/70 text-foreground">
+                    <ShieldCheck className="size-4" />
+                  </span>
+                  <span className="text-xl font-extrabold font-mono text-accent-current">90d+</span>
+                </div>
+                <h3 className="text-base font-bold text-foreground">Lead Protection</h3>
+                <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                  Full active lifecycle protection plus a 90-day extension on follow-on contracts, scope expansions, or retainer renewals.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-border/70">
+                <a
+                  href="#lead-protection"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground/80 hover:text-accent-current hover:underline"
+                >
+                  Protection Policy
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              </div>
             </div>
 
             {/* Card 4: Agency Integrity */}
-            <div className="p-7 sm:p-9 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm hover:border-accent-current/40 transition-all duration-300 flex flex-col justify-between">
+            <div className="h-full p-5 sm:p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm hover:border-accent-current/40 transition-all duration-300 flex flex-col justify-between">
               <div>
-                <span className="text-3xl sm:text-4xl font-extrabold font-mono text-foreground">Direct</span>
-                <h3 className="text-lg font-bold text-foreground mt-3">Agency Integrity</h3>
-                <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Direct partnership agreement with LayerNlooms executive founders. Clear written terms, zero intermediaries,
-                  and no minimum payout accumulation thresholds.
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-border/80 bg-secondary/70 text-foreground">
+                    <Handshake className="size-4" />
+                  </span>
+                  <span className="text-xl font-extrabold font-mono text-foreground">Direct</span>
+                </div>
+                <h3 className="text-base font-bold text-foreground">Agency Integrity</h3>
+                <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                  Direct partnership agreement with LayerNLooms leadership. Clear written terms, zero intermediaries, and no payout threshold.
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-border/70">
@@ -549,267 +584,255 @@ export default function PartnerPage() {
         {/* ========================================================= */}
         {/* SECTION 3: ESTIMATE YOUR REFERRAL EARNINGS (CALCULATOR)    */}
         {/* ========================================================= */}
-        <section id="calculator" className="py-16 sm:py-24 border-b border-border/70">
-          <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-center">
-            {/* Left Column: Title & Key Principles */}
-            <div>
-              <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
-                COMMISSION CALCULATOR — CALCULATE EARNINGS
+        <section id="calculator" className="py-12 sm:py-16 border-b border-border/70">
+          {/* Top Info Component */}
+          <div className="mx-auto max-w-5xl mb-8">
+            <div className="text-center max-w-2xl mx-auto">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
+                COMMISSION CALCULATOR
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-                Estimate Your <br />
-                Referral Earnings
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
+                Estimate Your Referral Earnings
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
-                Calculate your potential referral earnings with LayerNLooms. Switch between GST-inclusive and
-                GST-exclusive project values, starting with our guaranteed minimum 10% baseline.
+              <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
+                Switch between GST-inclusive and GST-exclusive project values, starting with our guaranteed minimum 10% baseline.
               </p>
-
-              <div className="mt-8 space-y-4 text-xs sm:text-sm text-muted-foreground">
-                <div className="flex items-start gap-3">
-                  <Check className="size-4 text-accent-current shrink-0 mt-0.5" />
-                  <span><strong>Minimum 10% Baseline:</strong> Calculated on eligible net engineering/service fees actually received and retained by LayerNLooms.</span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Check className="size-4 text-accent-current shrink-0 mt-0.5" />
-                  <span><strong>GST-Inclusive & Exclusive:</strong> Toggle between invoice values inclusive of 18% GST (Gross ÷ 1.18) or net values exclusive of GST.</span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Check className="size-4 text-accent-current shrink-0 mt-0.5" />
-                  <span><strong>Two Payout Tracks:</strong> Turnkey (14 business days) or Milestone-based (7 business days), with no minimum payout threshold.</span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Check className="size-4 text-accent-current shrink-0 mt-0.5" />
-                  <span><strong>90-Day Extension:</strong> Earn on eligible follow-on contracts signed within 90 calendar days of project completion.</span>
-                </div>
-              </div>
             </div>
 
-            {/* Right Column: Calculator Box with Editable Input & Slider */}
-            <div className="rounded-3xl border border-border/90 bg-card/85 backdrop-blur-md p-6 sm:p-8 shadow-xl shadow-black/5 dark:shadow-black/50">
-              {/* GST Basis Toggle */}
-              <div className="mb-5 flex items-center justify-between gap-3 flex-wrap">
-                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
-                  Project Value Basis
-                </span>
-                <div
-                  role="group"
-                  aria-label="GST Calculation Basis"
-                  className="inline-flex rounded-full border border-border/80 bg-secondary/60 p-1"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={gstMode === "inclusive"}
-                    onClick={() => setGstMode("inclusive")}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                      gstMode === "inclusive"
-                        ? "bg-accent-current text-accent-current-foreground font-bold shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    Inclusive of GST
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={gstMode === "exclusive"}
-                    onClick={() => setGstMode("exclusive")}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                      gstMode === "exclusive"
-                        ? "bg-accent-current text-accent-current-foreground font-bold shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    Exclusive of GST
-                  </button>
-                </div>
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-muted-foreground">
+              <div className="flex items-start gap-2.5 rounded-xl border border-border/70 bg-card/60 p-3">
+                <Check className="size-3.5 text-accent-current shrink-0 mt-0.5" />
+                <span><strong className="text-foreground">Min. 10% Base:</strong> Earned on eligible net engineering fees retained.</span>
               </div>
-
-              {/* Presets Row */}
-              <div className="mb-6">
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-                  {PRESET_AMOUNTS.map((preset) => {
-                    const isActive = projectAmount === preset.value;
-                    return (
-                      <button
-                        key={preset.value}
-                        type="button"
-                        onClick={() => handleSelectPreset(preset.value)}
-                        className={`p-2.5 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer text-center ${
-                          isActive
-                            ? "bg-accent-current text-accent-current-foreground font-bold shadow-sm scale-[1.02]"
-                            : "border border-border/80 bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary hover:border-accent-current/30"
-                        }`}
-                      >
-                        {preset.sublabel}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="flex items-start gap-2.5 rounded-xl border border-border/70 bg-card/60 p-3">
+                <Check className="size-3.5 text-accent-current shrink-0 mt-0.5" />
+                <span><strong className="text-foreground">GST Toggle:</strong> Inclusive (Gross ÷ 1.18) or exclusive of 18% GST.</span>
               </div>
+              <div className="flex items-start gap-2.5 rounded-xl border border-border/70 bg-card/60 p-3">
+                <Check className="size-3.5 text-accent-current shrink-0 mt-0.5" />
+                <span><strong className="text-foreground">Two Payouts:</strong> Turnkey (14d) or Milestone (7d), no min. payout.</span>
+              </div>
+              <div className="flex items-start gap-2.5 rounded-xl border border-border/70 bg-card/60 p-3">
+                <Check className="size-3.5 text-accent-current shrink-0 mt-0.5" />
+                <span><strong className="text-foreground">90-Day Shield:</strong> Follow-on contracts signed within 90 days qualify.</span>
+              </div>
+            </div>
+          </div>
 
-              {/* Editable Project Value (Custom Amount) Box */}
-              <div className="mb-6">
-                <label
-                  htmlFor="custom-calc-amount"
-                  className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-2"
-                >
-                  EDITABLE PROJECT VALUE ({gstMode === "inclusive" ? "INCL. 18% GST" : "EXCL. GST"})
-                </label>
-
-                {/* Big Input Box with Theme Accent Rupee */}
-                <div className="flex items-center px-4 sm:px-6 py-4 rounded-xl border border-border bg-background focus-within:border-accent-current focus-within:ring-1 focus-within:ring-accent-current transition-all">
-                  <span className="text-3xl sm:text-5xl font-extrabold font-mono text-accent-current mr-3 select-none">
-                    ₹
+          {/* Single Compact 2-Column Calculator Component */}
+          <div className="mx-auto max-w-5xl rounded-2xl border border-border/90 bg-card/85 backdrop-blur-md shadow-xl shadow-black/5 dark:shadow-black/50 overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] divide-y lg:divide-y-0 lg:divide-x divide-border/80">
+              {/* Left Column: Controls & Inputs */}
+              <div className="p-5 sm:p-6 space-y-5">
+                {/* GST Basis Toggle */}
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                    Project Value Basis
                   </span>
-                  <input
-                    id="custom-calc-amount"
-                    type="text"
-                    inputMode="numeric"
-                    value={customInputValue}
-                    onChange={handleCustomInputChange}
-                    onBlur={handleInputBlur}
-                    placeholder="100000"
-                    className="w-full bg-transparent border-none outline-none text-3xl sm:text-5xl font-extrabold font-mono text-foreground placeholder-muted-foreground focus:ring-0 p-0 tracking-tight"
-                  />
-                </div>
-
-                {/* Min & Max Labels */}
-                <div className="flex items-center justify-between text-xs font-mono mt-3 mb-2">
-                  <span className="text-accent-current font-medium font-mono">₹1,00,000 (Min)</span>
-                  <span className="text-accent-current font-medium font-mono">₹2,00,00,000 (Max)</span>
-                </div>
-
-                {/* Range Slider */}
-                <input
-                  type="range"
-                  min={100000}
-                  max={20000000}
-                  step={50000}
-                  value={Math.min(projectAmount, 20000000)}
-                  onChange={handleSliderChange}
-                  className="w-full accent-accent-current h-2 bg-secondary rounded-lg cursor-pointer"
-                />
-              </div>
-
-              {/* Optional Partner Commission % Selector */}
-              <div className="pt-4 pb-2 border-t border-border/80">
-                <div className="flex items-center justify-between mb-2">
-                  <label
-                    htmlFor="custom-commission-rate"
-                    className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
+                  <div
+                    role="group"
+                    aria-label="GST Calculation Basis"
+                    className="inline-flex rounded-full border border-border/80 bg-secondary/60 p-0.5"
                   >
-                    Partner Commission % <span className="text-accent-current font-bold">(Optional Scale)</span>
-                  </label>
-                  <span className="text-[11px] font-mono text-muted-foreground">Min. 10% Guaranteed</span>
+                    <button
+                      type="button"
+                      aria-pressed={gstMode === "inclusive"}
+                      onClick={() => setGstMode("inclusive")}
+                      className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                        gstMode === "inclusive"
+                          ? "bg-accent-current text-accent-current-foreground font-bold shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      Incl. GST
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={gstMode === "exclusive"}
+                      onClick={() => setGstMode("exclusive")}
+                      className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                        gstMode === "exclusive"
+                          ? "bg-accent-current text-accent-current-foreground font-bold shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      Excl. GST
+                    </button>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
-                  {[
-                    { label: "10% (Base)", value: 10 },
-                    { label: "12%", value: 12 },
-                    { label: "15%", value: 15 },
-                    { label: "20%", value: 20 },
-                  ].map((tier) => {
-                    const isActive = commissionRate === tier.value;
-                    return (
-                      <button
-                        key={tier.value}
-                        type="button"
-                        onClick={() => handleSelectCommissionRate(tier.value)}
-                        className={`py-2 px-1.5 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer text-center ${
-                          isActive
-                            ? "bg-accent-current text-accent-current-foreground font-bold shadow-sm scale-[1.02]"
-                            : "border border-border/80 bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary hover:border-accent-current/30"
-                        }`}
-                      >
-                        {tier.label}
-                      </button>
-                    );
-                  })}
+                {/* Editable Project Value + Slider */}
+                <div>
+                  <label
+                    htmlFor="custom-calc-amount"
+                    className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-1.5"
+                  >
+                    Project Value ({gstMode === "inclusive" ? "Incl. 18% GST" : "Excl. GST"})
+                  </label>
 
-                  {/* Custom Rate Input */}
-                  <div className="flex items-center px-2.5 py-1.5 rounded-xl border border-border bg-background focus-within:border-accent-current focus-within:ring-1 focus-within:ring-accent-current">
+                  <div className="flex items-center px-3.5 py-2.5 rounded-xl border border-border bg-background focus-within:border-accent-current focus-within:ring-1 focus-within:ring-accent-current transition-all">
+                    <span className="text-2xl sm:text-3xl font-extrabold font-mono text-accent-current mr-2 select-none">
+                      ₹
+                    </span>
                     <input
-                      id="custom-commission-rate"
+                      id="custom-calc-amount"
                       type="text"
                       inputMode="numeric"
-                      value={customCommissionRate}
-                      onChange={handleCommissionRateChange}
-                      onBlur={handleCommissionRateBlur}
-                      placeholder="10"
-                      className="w-full bg-transparent border-none outline-none text-xs font-mono font-bold text-foreground text-center focus:ring-0 p-0"
+                      value={customInputValue}
+                      onChange={handleCustomInputChange}
+                      onBlur={handleInputBlur}
+                      placeholder="100000"
+                      className="w-full bg-transparent border-none outline-none text-2xl sm:text-3xl font-extrabold font-mono text-foreground placeholder-muted-foreground focus:ring-0 p-0 tracking-tight"
                     />
-                    <span className="text-xs font-mono text-muted-foreground font-bold ml-1">%</span>
+                  </div>
+
+                  {/* Presets Row */}
+                  <div className="mt-2.5 grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+                    {PRESET_AMOUNTS.map((preset) => {
+                      const isActive = projectAmount === preset.value;
+                      return (
+                        <button
+                          key={preset.value}
+                          type="button"
+                          onClick={() => handleSelectPreset(preset.value)}
+                          className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all duration-150 cursor-pointer text-center ${
+                            isActive
+                              ? "bg-accent-current text-accent-current-foreground font-bold shadow-sm"
+                              : "border border-border/80 bg-secondary/40 text-muted-foreground hover:text-foreground hover:bg-secondary hover:border-accent-current/30"
+                          }`}
+                        >
+                          {preset.sublabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Range Slider */}
+                  <div className="mt-3">
+                    <input
+                      type="range"
+                      min={100000}
+                      max={20000000}
+                      step={50000}
+                      value={Math.min(projectAmount, 20000000)}
+                      onChange={handleSliderChange}
+                      aria-label="Project value slider"
+                      className="w-full accent-accent-current h-1.5 bg-secondary rounded-lg cursor-pointer"
+                    />
+                    <div className="flex items-center justify-between text-[10px] font-mono text-muted-foreground mt-1">
+                      <span>₹1L (Min)</span>
+                      <span>₹2Cr (Max)</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Partner Commission % Selector */}
+                <div className="pt-4 border-t border-border/70">
+                  <div className="flex items-center justify-between mb-2">
+                    <label
+                      htmlFor="custom-commission-rate"
+                      className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
+                    >
+                      Commission Rate
+                    </label>
+                    <span className="text-[10px] font-mono text-muted-foreground">Min. 10% Guaranteed</span>
+                  </div>
+
+                  <div className="grid grid-cols-5 gap-1.5">
+                    {[
+                      { label: "10%", value: 10 },
+                      { label: "12%", value: 12 },
+                      { label: "15%", value: 15 },
+                      { label: "20%", value: 20 },
+                    ].map((tier) => {
+                      const isActive = commissionRate === tier.value;
+                      return (
+                        <button
+                          key={tier.value}
+                          type="button"
+                          onClick={() => handleSelectCommissionRate(tier.value)}
+                          className={`py-1.5 px-1 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer text-center ${
+                            isActive
+                              ? "bg-accent-current text-accent-current-foreground font-bold shadow-sm"
+                              : "border border-border/80 bg-secondary/40 text-muted-foreground hover:text-foreground hover:bg-secondary hover:border-accent-current/30"
+                          }`}
+                        >
+                          {tier.label}
+                        </button>
+                      );
+                    })}
+
+                    <div className="flex items-center px-2 py-1 rounded-lg border border-border bg-background focus-within:border-accent-current focus-within:ring-1 focus-within:ring-accent-current">
+                      <input
+                        id="custom-commission-rate"
+                        type="text"
+                        inputMode="numeric"
+                        value={customCommissionRate}
+                        onChange={handleCommissionRateChange}
+                        onBlur={handleCommissionRateBlur}
+                        placeholder="10"
+                        className="w-full bg-transparent border-none outline-none text-xs font-mono font-bold text-foreground text-center focus:ring-0 p-0"
+                      />
+                      <span className="text-[11px] font-mono text-muted-foreground font-bold ml-0.5">%</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Summary Rows */}
-              <div className="space-y-2.5 py-4 border-t border-border/80 text-xs sm:text-sm font-mono">
-                <div className="flex justify-between text-muted-foreground">
-                  <span>{gstMode === "inclusive" ? "Gross Invoice (Incl. 18% GST)" : "Gross Invoice (With 18% GST)"}</span>
-                  <span className="text-foreground font-semibold">{formatINR(grossProjectTotal)}</span>
+              {/* Right Column: Live Commission Output & Breakdown */}
+              <div className="bg-secondary/25 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                {/* Highlighted Output */}
+                <div className="rounded-xl border border-border/80 bg-background/80 p-4 text-center">
+                  <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                    Estimated Partner Commission ({commissionRate}%)
+                  </p>
+                  <p className="mt-1 text-3xl sm:text-4xl font-extrabold font-mono text-accent-current tracking-tight">
+                    {formatINR(partnerCommission)}
+                  </p>
+                  <p className="mt-1 text-[10px] font-mono text-muted-foreground">
+                    {commissionRate === 10
+                      ? "Guaranteed minimum baseline • scalable higher"
+                      : `Optional ${commissionRate}% rate based on scope & scale`}
+                  </p>
                 </div>
-                <div className="flex justify-between text-muted-foreground">
-                  <span>GST Component (18% Assumed)</span>
-                  <span className="text-foreground/90 font-medium">
-                    {gstMode === "inclusive" ? `- ${formatINR(gstComponent)}` : `+ ${formatINR(gstComponent)}`}
-                  </span>
-                </div>
-                <div className="flex justify-between text-muted-foreground">
-                  <span>Eligible Net Service Fee</span>
-                  <span className="text-foreground font-semibold">{formatINR(eligibleServiceFee)}</span>
-                </div>
-                <div className="flex justify-between text-muted-foreground">
-                  <span>Partner Commission %</span>
-                  <span className="text-accent-current font-bold">
-                    {commissionRate}% {commissionRate === 10 ? "(Base Guaranteed)" : "(Optional Scale)"}
-                  </span>
-                </div>
-              </div>
 
-              {/* Big Highlighted Commission Output Box */}
-              <div className="mt-2 p-5 rounded-2xl border border-border/80 bg-secondary/40 text-center">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-1">
-                  Estimated Partner Commission ({commissionRate}%)
-                </p>
-                <p className="text-4xl sm:text-5xl font-extrabold font-mono text-accent-current">
-                  {formatINR(partnerCommission)}
-                </p>
-                <p className="text-[11px] text-muted-foreground mt-2 font-mono">
-                  {commissionRate === 10
-                    ? "* Guaranteed minimum baseline. Scalable higher for enterprise scope & larger contract volumes."
-                    : `* Estimated using optional ${commissionRate}% rate tailored to project scope & scale.`}
-                </p>
-              </div>
+                {/* Breakdown Rows */}
+                <div className="space-y-2 text-xs font-mono">
+                  <div className="flex justify-between gap-2 text-muted-foreground">
+                    <span>Gross Invoice (18% GST)</span>
+                    <span className="text-foreground font-semibold">{formatINR(grossProjectTotal)}</span>
+                  </div>
+                  <div className="flex justify-between gap-2 text-muted-foreground">
+                    <span>GST Component (18%)</span>
+                    <span className="text-foreground/90 font-medium">
+                      {gstMode === "inclusive" ? `- ${formatINR(gstComponent)}` : `+ ${formatINR(gstComponent)}`}
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-2 text-muted-foreground pt-2 border-t border-border/70">
+                    <span>Eligible Net Service Fee</span>
+                    <span className="text-foreground font-semibold">{formatINR(eligibleServiceFee)}</span>
+                  </div>
+                  <div className="flex justify-between gap-2 text-muted-foreground">
+                    <span>Commission Rate</span>
+                    <span className="text-accent-current font-bold">
+                      {commissionRate}% {commissionRate === 10 ? "(Base)" : "(Scaled)"}
+                    </span>
+                  </div>
+                </div>
 
-              {/* Calculation Assumptions */}
-              <div className="mt-4 p-4 rounded-2xl border border-border/70 bg-background/60 text-[11px] text-muted-foreground leading-relaxed space-y-1.5">
-                <p className="font-mono font-bold uppercase tracking-wider text-foreground">
-                  Calculation Assumptions
-                </p>
-                <ul className="list-disc pl-4 space-y-1">
-                  <li>
-                    Commission is calculated solely on eligible net engineering/service fees actually received and
-                    retained by LayerNLooms, excluding applicable GST, refunds, discounts, chargebacks, and separately
-                    invoiced third-party pass-through expenses.
-                  </li>
-                  <li>
-                    The <span className="font-mono text-foreground">Gross Invoice ÷ 1.18</span> formula applies only
-                    when the entire eligible service amount is taxed at 18% GST.
-                  </li>
-                  <li>
-                    Estimates shown are pre-TDS. Applicable TDS (Section 393(1), Table 1, Serial No. 1(ii) of the
-                    Income-tax Act, 2025) and GST invoicing depend on partner tax status.
-                  </li>
-                </ul>
-              </div>
-
-              {/* Payout preview strip */}
-              <div className="mt-4 pt-3 border-t border-border/70 flex items-center justify-between text-[11px] text-muted-foreground font-mono">
-                <span>Turnkey: 14 business days</span>
-                <span>Milestone: 7 business days</span>
-                <span>No min. payout</span>
+                {/* Compact Assumptions & Payout Footer */}
+                <div className="space-y-2.5 pt-3 border-t border-border/70 text-[10px] text-muted-foreground leading-relaxed">
+                  <p>
+                    <strong className="text-foreground font-mono uppercase tracking-wider">Assumptions:</strong>{" "}
+                    Based on net engineering fees retained (excl. GST, refunds, discounts &amp; pass-through costs).{" "}
+                    <span className="font-mono text-foreground">Gross ÷ 1.18</span> applies when fully taxed at 18% GST. Pre-TDS (Sec. 393(1), Income-tax Act, 2025).
+                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-foreground/80 pt-2 border-t border-border/60">
+                    <span>Turnkey: 14d</span>
+                    <span>Milestone: 7d</span>
+                    <span>No min. payout</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1053,308 +1076,352 @@ export default function PartnerPage() {
         {/* ========================================================= */}
         {/* SECTION 7: FREQUENTLY ASKED QUESTIONS                     */}
         {/* ========================================================= */}
-        <section id="partner-faq" className="py-16 sm:py-24 border-b border-border/70">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
-              FREQUENTLY ASKED QUESTIONS
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-              Frequently Asked Questions
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-muted-foreground">
-              Everything you need to know about partnering with LayerNlooms.
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-3">
-            {partnerFaqs.map((faq, index) => {
-              const isOpen = openFaqIndex === index;
-              return (
-                <div
-                  key={index}
-                  className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${
-                    isOpen
-                      ? "border-accent-current/40 bg-card shadow-sm"
-                      : "border-border/80 bg-card/60 hover:border-accent-current/20"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => toggleFaq(index)}
-                    className="flex min-h-16 w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 cursor-pointer"
-                  >
-                    <span className="text-sm sm:text-base font-semibold tracking-tight text-foreground">
-                      {index + 1}. {faq.question}
-                    </span>
-                    <span
-                      className={`grid size-8 shrink-0 place-items-center rounded-full transition-colors ${
-                        isOpen
-                          ? "bg-accent-current/15 text-accent-current"
-                          : "bg-secondary text-muted-foreground"
-                      }`}
-                    >
-                      <ChevronDown
-                        className={`size-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-                      />
-                    </span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="border-t border-border/80 px-5 pb-5 pt-4 text-xs sm:text-sm leading-relaxed text-muted-foreground sm:px-6">
-                          {faq.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+        <section id="partner-faq" className="py-12 sm:py-16 border-b border-border/70">
+          <div className="mx-auto max-w-5xl">
+            <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <div className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-1.5">
+                  FAQ
                 </div>
-              );
-            })}
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                  Frequently Asked Questions
+                </h2>
+              </div>
+              <p className="text-xs font-mono text-muted-foreground">
+                {String(partnerFaqs.length).padStart(2, "0")} quick answers
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 items-start">
+              {[
+                partnerFaqs.slice(0, Math.ceil(partnerFaqs.length / 2)),
+                partnerFaqs.slice(Math.ceil(partnerFaqs.length / 2)),
+              ].map((column, colIdx) => (
+                <div key={colIdx} className="flex flex-col gap-2.5">
+                  {column.map((faq, localIdx) => {
+                    const index =
+                      colIdx === 0
+                        ? localIdx
+                        : Math.ceil(partnerFaqs.length / 2) + localIdx;
+                    const isOpen = openFaqIndex === index;
+                    return (
+                      <div
+                        key={index}
+                        className={`overflow-hidden rounded-xl border transition-colors duration-200 ${
+                          isOpen
+                            ? "border-accent-current/40 bg-card shadow-sm"
+                            : "border-border/75 bg-card/50 hover:border-accent-current/25"
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() => toggleFaq(index)}
+                          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
+                        >
+                          <span className="flex items-start gap-2.5 text-xs sm:text-[13px] font-semibold leading-snug text-foreground">
+                            <span className="font-mono text-[10px] text-muted-foreground pt-0.5 shrink-0">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <span>{faq.question}</span>
+                          </span>
+                          <span
+                            className={`grid size-6 shrink-0 place-items-center rounded-full transition-colors ${
+                              isOpen
+                                ? "bg-foreground text-background"
+                                : "bg-secondary text-muted-foreground"
+                            }`}
+                          >
+                            <ChevronDown
+                              className={`size-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                            />
+                          </span>
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="overflow-hidden"
+                            >
+                              <p className="border-t border-border/70 px-4 pb-3.5 pt-2.5 text-xs leading-relaxed text-muted-foreground">
+                                {faq.answer}
+                              </p>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* ========================================================= */}
         {/* SECTION 8: JOIN THE PARTNER NETWORK (APPLICATION FORM)    */}
         {/* ========================================================= */}
-        <section id="register-partner" className="py-16 sm:py-24 border-b border-border/70">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-            <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
-              APPLICATION
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-              Join the Partner Network
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-muted-foreground">
-              Submit your details below to register as an official LayerNlooms referral partner.
-            </p>
-            <div className="mt-4 flex items-center justify-center gap-2">
-              <Link
-                href="/partner-terms"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-accent-current px-3 py-1.5 rounded-full border border-border/80 bg-secondary/50 transition-colors"
-              >
-                <FileText className="size-3.5 text-accent-current" />
-                Review Partner Terms & Conditions
-                <ArrowUpRight className="size-3 text-muted-foreground" />
-              </Link>
-            </div>
-          </div>
+        <section id="register-partner" className="py-12 sm:py-16 border-b border-border/70">
+          <div className="mx-auto max-w-5xl rounded-2xl border border-border/90 bg-card/85 backdrop-blur-md shadow-xl shadow-black/5 dark:shadow-black/50 overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] divide-y lg:divide-y-0 lg:divide-x divide-border/80">
+              {/* Left Column: Application Info & Trust Notes */}
+              <div className="bg-secondary/25 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-accent-current mb-2">
+                    APPLICATION
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight">
+                    Join the Partner Network
+                  </h2>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                    Register as an official LayerNLooms referral partner. Free to join, zero quotas, and introduction-only scope.
+                  </p>
 
-          <div className="max-w-2xl mx-auto rounded-3xl border border-border/90 bg-card/85 backdrop-blur-md p-6 sm:p-10 shadow-xl shadow-black/5 dark:shadow-black/50">
-            {formStatus === "success" ? (
-              <div className="text-center py-8">
-                <div className="size-16 rounded-full bg-emerald-500/15 text-emerald-500 grid place-items-center mx-auto mb-5">
-                  <CheckCircle2 className="size-8" />
+                  <div className="mt-6 space-y-3 text-xs text-muted-foreground">
+                    <div className="flex items-start gap-2.5">
+                      <span className="font-mono font-bold text-foreground shrink-0">01</span>
+                      <span>Submit your profile &amp; referral focus in under a minute.</span>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <span className="font-mono font-bold text-foreground shrink-0">02</span>
+                      <span>Our team reviews &amp; confirms within 24–48 business hours.</span>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <span className="font-mono font-bold text-foreground shrink-0">03</span>
+                      <span>Introduce leads to earn a guaranteed minimum 10% commission.</span>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-border/70 pt-5 text-[11px]">
+                    <div>
+                      <p className="font-mono font-bold uppercase tracking-wider text-foreground">Zero Quota</p>
+                      <p className="mt-0.5 text-muted-foreground">No lock-in or joining fee</p>
+                    </div>
+                    <div>
+                      <p className="font-mono font-bold uppercase tracking-wider text-foreground">Direct Desk</p>
+                      <a href="mailto:contact@layernlooms.com" className="mt-0.5 block truncate text-muted-foreground hover:text-accent-current">
+                        contact@layernlooms.com
+                      </a>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold text-foreground">Application Received!</h3>
-                <p className="mt-3 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-                  Thank you for applying to the LayerNlooms Partner Programme, <strong>{formData.fullName}</strong>. We have
-                  received your profile and referral interests.
-                </p>
 
-                <div className="my-6 p-4 rounded-2xl border border-border/80 bg-secondary/50 text-left text-xs sm:text-sm text-muted-foreground space-y-2 max-w-md mx-auto">
-                  <p className="font-semibold text-foreground">What happens next?</p>
-                  <p>1. Our executive team reviews your application within 24–48 business hours.</p>
-                  <p>2. You will receive an official onboarding confirmation & partner channel access via email.</p>
-                  <p>3. Introduce your first client opportunity to lock in your 10% referral commission.</p>
+                <div className="space-y-4">
+                  <Link
+                    href="/partner-terms"
+                    className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-foreground hover:text-accent-current px-3 py-1.5 rounded-full border border-border/80 bg-background/70 transition-colors"
+                  >
+                    <FileText className="size-3.5 text-accent-current" />
+                    Partner Terms &amp; Conditions
+                    <ArrowUpRight className="size-3 text-muted-foreground" />
+                  </Link>
+
+                  <p className="text-[11px] text-muted-foreground leading-relaxed bg-background/60 border border-border/70 rounded-xl px-3.5 py-2.5">
+                    For your security, we do <strong className="text-foreground">not</strong> collect PAN, bank
+                    account numbers, or sensitive financial details on this public form.
+                  </p>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFormStatus("idle");
-                    setFormData({
-                      fullName: "",
-                      email: "",
-                      phone: "",
-                      partnerType: "Individual",
-                      company: "",
-                      payoutPreference: "Turnkey Settlement (14 Business Days)",
-                      message: "",
-                      agreedToTerms: false,
-                    });
-                  }}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-2.5 text-xs font-semibold text-foreground hover:bg-secondary cursor-pointer transition-colors"
-                >
-                  Submit Another Application
-                </button>
               </div>
-            ) : (
-              <form onSubmit={handleFormSubmit} className="space-y-5">
-                {formStatus === "error" && errorMessage && (
-                  <div className="p-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400 text-xs sm:text-sm flex items-start gap-2.5">
-                    <AlertCircle className="size-5 shrink-0 mt-0.5" />
-                    <span>{errorMessage}</span>
-                  </div>
-                )}
 
-                {/* Full Name */}
-                <div>
-                  <label htmlFor={`${formId}-fullName`} className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1.5">
-                    Full Name <span className="text-accent-current">*</span>
-                  </label>
-                  <input
-                    id={`${formId}-fullName`}
-                    type="text"
-                    name="fullName"
-                    required
-                    value={formData.fullName}
-                    onChange={handleFormChange}
-                    placeholder="e.g. Rahul Sharma"
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all"
-                  />
-                </div>
+              {/* Right Column: Clean Form */}
+              <div className="p-6 sm:p-8">
+                {formStatus === "success" ? (
+                  <div className="text-center py-6 h-full flex flex-col items-center justify-center">
+                    <div className="size-14 rounded-full bg-secondary text-foreground border border-border grid place-items-center mx-auto mb-4">
+                      <CheckCircle2 className="size-7" />
+                    </div>
+                    <h3 className="text-xl font-bold text-foreground">Application Received!</h3>
+                    <p className="mt-2 text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
+                      Thank you for applying, <strong className="text-foreground">{formData.fullName}</strong>. Our team will reach out within 24–48 business hours.
+                    </p>
 
-                {/* Email & Phone */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor={`${formId}-email`} className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1.5">
-                      Work Email <span className="text-accent-current">*</span>
-                    </label>
-                    <input
-                      id={`${formId}-email`}
-                      type="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleFormChange}
-                      placeholder="name@company.com"
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all"
-                    />
-                  </div>
+                    <div className="my-5 p-4 rounded-xl border border-border/80 bg-secondary/40 text-left text-xs text-muted-foreground space-y-1.5 max-w-sm w-full">
+                      <p className="font-semibold text-foreground">What happens next?</p>
+                      <p>1. Application review within 24–48 business hours.</p>
+                      <p>2. Onboarding confirmation &amp; partner channel access via email.</p>
+                      <p>3. Introduce your first lead to lock in your 10%+ commission.</p>
+                    </div>
 
-                  <div>
-                    <label htmlFor={`${formId}-phone`} className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1.5">
-                      Phone / WhatsApp <span className="text-accent-current">*</span>
-                    </label>
-                    <input
-                      id={`${formId}-phone`}
-                      type="tel"
-                      name="phone"
-                      required
-                      value={formData.phone}
-                      onChange={handleFormChange}
-                      placeholder="+91 98765 43210"
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all"
-                    />
-                  </div>
-                </div>
-
-                {/* Partner Classification & Company */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor={`${formId}-partnerType`} className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1.5">
-                      Partner Classification
-                    </label>
-                    <select
-                      id={`${formId}-partnerType`}
-                      name="partnerType"
-                      value={formData.partnerType}
-                      onChange={handleFormChange}
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all cursor-pointer"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormStatus("idle");
+                        setFormData({
+                          fullName: "",
+                          email: "",
+                          phone: "",
+                          partnerType: "Individual",
+                          company: "",
+                          payoutPreference: "Turnkey Settlement (14 Business Days)",
+                          message: "",
+                          agreedToTerms: false,
+                        });
+                      }}
+                      className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2 text-xs font-semibold text-foreground hover:bg-secondary cursor-pointer transition-colors"
                     >
-                      <option value="Individual">Individual</option>
-                      <option value="Freelancer">Freelancer</option>
-                      <option value="Independent Consultant">Independent Consultant</option>
-                      <option value="Startup Advisor">Startup Advisor</option>
-                      <option value="Technology Consultant">Technology Consultant</option>
-                      <option value="Sole Proprietor">Sole Proprietor</option>
-                      <option value="Agency">Agency</option>
-                      <option value="Registered Company">Registered Company</option>
-                      <option value="Other">Other</option>
-                    </select>
+                      Submit Another Application
+                    </button>
                   </div>
+                ) : (
+                  <form onSubmit={handleFormSubmit} className="space-y-4">
+                    {formStatus === "error" && errorMessage && (
+                      <div className="p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400 text-xs flex items-start gap-2">
+                        <AlertCircle className="size-4 shrink-0 mt-0.5" />
+                        <span>{errorMessage}</span>
+                      </div>
+                    )}
 
-                  <div>
-                    <label htmlFor={`${formId}-company`} className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1.5">
-                      Company / Organization <span className="text-muted-foreground font-normal">(Optional)</span>
-                    </label>
-                    <input
-                      id={`${formId}-company`}
-                      type="text"
-                      name="company"
-                      value={formData.company}
-                      onChange={handleFormChange}
-                      placeholder="e.g. Apex Advisory"
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all"
-                    />
-                  </div>
-                </div>
+                    {/* Full Name */}
+                    <div>
+                      <label htmlFor={`${formId}-fullName`} className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                        Full Name <span className="text-accent-current">*</span>
+                      </label>
+                      <input
+                        id={`${formId}-fullName`}
+                        type="text"
+                        name="fullName"
+                        required
+                        value={formData.fullName}
+                        onChange={handleFormChange}
+                        placeholder="e.g. Rahul Sharma"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all"
+                      />
+                    </div>
 
-                {/* Message / Lead Details */}
-                <div>
-                  <label htmlFor={`${formId}-message`} className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1.5">
-                    Referral Details or Partnership Goals <span className="text-muted-foreground font-normal">(Optional)</span>
-                  </label>
-                  <textarea
-                    id={`${formId}-message`}
-                    name="message"
-                    rows={4}
-                    value={formData.message}
-                    onChange={handleFormChange}
-                    placeholder="Tell us about the clients you typically work with or specific prospective projects you'd like to introduce..."
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all"
-                  />
-                </div>
+                    {/* Email & Phone */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label htmlFor={`${formId}-email`} className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                          Work Email <span className="text-accent-current">*</span>
+                        </label>
+                        <input
+                          id={`${formId}-email`}
+                          type="email"
+                          name="email"
+                          required
+                          value={formData.email}
+                          onChange={handleFormChange}
+                          placeholder="Enter your work email"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all"
+                        />
+                      </div>
 
-                {/* Terms & Conditions Checkbox */}
-                <div className="flex items-start gap-3 pt-2">
-                  <input
-                    id={`${formId}-terms`}
-                    type="checkbox"
-                    name="agreedToTerms"
-                    checked={formData.agreedToTerms}
-                    onChange={handleFormChange}
-                    required
-                    className="size-4.5 rounded border border-border accent-accent-current mt-0.5 cursor-pointer"
-                  />
-                  <label htmlFor={`${formId}-terms`} className="text-xs text-muted-foreground cursor-pointer leading-normal">
-                    I understand and agree to the{" "}
-                    <Link href="/partner-terms" target="_blank" className="text-accent-current hover:underline font-semibold">
-                      LayerNlooms Partner Programme Terms & Conditions
-                    </Link>{" "}
-                    and{" "}
-                    <Link href="/privacy" target="_blank" className="text-accent-current hover:underline font-semibold">
-                      Privacy Policy
-                    </Link>
-                    . I acknowledge the minimum 10% commission framework (scalable based on scale & scope) and introduction-only scope.
-                  </label>
-                </div>
+                      <div>
+                        <label htmlFor={`${formId}-phone`} className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                          Phone / WhatsApp <span className="text-accent-current">*</span>
+                        </label>
+                        <input
+                          id={`${formId}-phone`}
+                          type="tel"
+                          name="phone"
+                          required
+                          value={formData.phone}
+                          onChange={handleFormChange}
+                          placeholder="e.g. +91 98765 43XXX"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all"
+                        />
+                      </div>
+                    </div>
 
-                {/* Secure Onboarding Notice */}
-                <p className="text-[11px] text-muted-foreground leading-relaxed bg-secondary/40 border border-border/70 rounded-xl px-4 py-3">
-                  For your security, we do <strong className="text-foreground">not</strong> collect PAN, full bank
-                  account numbers, or other sensitive financial information on this public form. Those details are
-                  collected separately during secure partner onboarding after your application is accepted.
-                </p>
+                    {/* Partner Classification & Company */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label htmlFor={`${formId}-partnerType`} className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                          Classification
+                        </label>
+                        <CustomSelect
+                          id={`${formId}-partnerType`}
+                          name="partnerType"
+                          value={formData.partnerType}
+                          options={PARTNER_CLASSIFICATIONS}
+                          onChange={(val) =>
+                            setFormData((prev) => ({ ...prev, partnerType: val }))
+                          }
+                        />
+                      </div>
 
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={formStatus === "submitting"}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-accent-current hover:opacity-90 py-3.5 px-6 text-sm font-bold text-accent-current-foreground shadow-sm disabled:opacity-50 transition-all cursor-pointer"
-                >
-                  {formStatus === "submitting" ? (
-                    <>
-                      <Loader2 className="size-4 animate-spin" />
-                      Submitting Application...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="size-4" />
-                      Become a Partner
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
+                      <div>
+                        <label htmlFor={`${formId}-company`} className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                          Company <span className="font-normal normal-case">(optional)</span>
+                        </label>
+                        <input
+                          id={`${formId}-company`}
+                          type="text"
+                          name="company"
+                          value={formData.company}
+                          onChange={handleFormChange}
+                          placeholder="e.g. Apex Advisory"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Message / Lead Details */}
+                    <div>
+                      <label htmlFor={`${formId}-message`} className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                        Referral Details <span className="font-normal normal-case">(optional)</span>
+                      </label>
+                      <textarea
+                        id={`${formId}-message`}
+                        name="message"
+                        rows={3}
+                        value={formData.message}
+                        onChange={handleFormChange}
+                        placeholder="Share your referral details or partnership goals"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-accent-current focus:border-accent-current transition-all resize-none"
+                      />
+                    </div>
+
+                    {/* Terms & Conditions Checkbox */}
+                    <div className="flex items-start gap-2.5 pt-1">
+                      <input
+                        id={`${formId}-terms`}
+                        type="checkbox"
+                        name="agreedToTerms"
+                        checked={formData.agreedToTerms}
+                        onChange={handleFormChange}
+                        required
+                        className="size-4 rounded border border-border accent-accent-current mt-0.5 cursor-pointer shrink-0"
+                      />
+                      <label htmlFor={`${formId}-terms`} className="text-[11px] text-muted-foreground cursor-pointer leading-relaxed">
+                        I agree to the{" "}
+                        <Link href="/partner-terms" target="_blank" className="text-foreground underline underline-offset-2 hover:text-accent-current font-medium">
+                          Partner Terms &amp; Conditions
+                        </Link>{" "}
+                        and{" "}
+                        <Link href="/privacy" target="_blank" className="text-foreground underline underline-offset-2 hover:text-accent-current font-medium">
+                          Privacy Policy
+                        </Link>
+                        , acknowledging the min. 10% commission and introduction-only scope.
+                      </label>
+                    </div>
+
+                    {/* Submit Button */}
+                    <button
+                      type="submit"
+                      disabled={formStatus === "submitting"}
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-accent-current hover:opacity-90 py-3 px-6 text-sm font-bold text-accent-current-foreground shadow-sm disabled:opacity-50 transition-all cursor-pointer"
+                    >
+                      {formStatus === "submitting" ? (
+                        <>
+                          <Loader2 className="size-4 animate-spin" />
+                          Submitting...
+                        </>
+                      ) : (
+                        <>
+                          <Send className="size-4" />
+                          Become a Partner
+                        </>
+                      )}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
           </div>
         </section>
 
