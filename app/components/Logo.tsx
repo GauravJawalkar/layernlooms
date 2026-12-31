@@ -3,7 +3,6 @@ import Image from 'next/image';
 interface LogoProps {
   className?: string;
   priority?: boolean;
-  festive?: boolean;
   variant?: 'default' | 'footer';
 }
 
